@@ -330,7 +330,6 @@
       currentIndex++;
       loadQuizQuestion();
     } else {
-      // Evaluar internamente sin mostrar diagnóstico al estudiante
       const riskWords = ['Frecuentemente', 'Siempre', 'Mala', 'Muy mala', 'Rara vez', 'Nunca', 'Constantemente', 'Poco', 'Casi nadie', 'Nadie', 'Poca energía', 'Sin energía', 'Bastante', 'Extremadamente', 'Con dificultad', 'No la manejo'];
       let riskScore = 0;
       userResponses.forEach((ans) => {
@@ -356,7 +355,6 @@
         console.error('Error enviando cuestionario a Django:', e);
       }
 
-      // Mensaje neutro para el estudiante (sin revelarle el resultado)
       alert('¡Gracias por responder! Tus respuestas han sido enviadas de forma confidencial al Departamento de Psicología.');
       currentIndex = 0;
       loadQuizQuestion();
@@ -373,25 +371,50 @@
 
   loadQuizQuestion();
 
-  window.sendChatMessage = function() {
+  // Chat conectado a Google AI Studio (Gemini) a través de Django
+  window.sendChatMessage = async function() {
     const input = document.getElementById('chat-input');
     const box = document.getElementById('chat-box');
     if (!input || !input.value.trim() || !box) return;
 
+    const textoUsuario = input.value.trim();
+
     const userMsg = document.createElement('div');
     userMsg.style.cssText = "background: #4f46e5; color: white; padding: 0.85rem 1rem; border-radius: 0.75rem; width: fit-content; max-width: 80%; align-self: flex-end; font-size: 0.9rem;";
-    userMsg.textContent = input.value;
+    userMsg.textContent = textoUsuario;
     box.appendChild(userMsg);
 
     input.value = '';
+    box.scrollTop = box.scrollHeight;
 
-    setTimeout(() => {
+    const typingMsg = document.createElement('div');
+    typingMsg.style.cssText = "background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 0.75rem; width: fit-content; font-size: 0.85rem; color: #64748b; font-style: italic;";
+    typingMsg.textContent = "Escribiendo...";
+    box.appendChild(typingMsg);
+    box.scrollTop = box.scrollHeight;
+
+    try {
+      const res = await fetch(`${API_URL}/chat/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mensaje: textoUsuario })
+      });
+      const data = await res.json();
+      typingMsg.remove();
+
       const reply = document.createElement('div');
-      reply.style.cssText = "background: white; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; width: fit-content; max-width: 80%; font-size: 0.9rem; color: #1e293b;";
-      reply.textContent = "Te escucho con atención. ¿Hay algo más en lo que te pueda orientar?";
+      reply.style.cssText = "background: white; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; width: fit-content; max-width: 80%; font-size: 0.9rem; color: #1e293b; line-height: 1.45;";
+      reply.textContent = data.respuesta;
       box.appendChild(reply);
-      box.scrollTop = box.scrollHeight;
-    }, 600);
+    } catch (e) {
+      typingMsg.remove();
+      const errReply = document.createElement('div');
+      errReply.style.cssText = "background: #fef2f2; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid #fecaca; width: fit-content; max-width: 80%; font-size: 0.9rem; color: #991b1b;";
+      errReply.textContent = "No se pudo conectar con el servidor de IA. Verifica que Django esté encendido.";
+      box.appendChild(errReply);
+    }
+
+    box.scrollTop = box.scrollHeight;
   };
 
   async function fetchStudentData() {
