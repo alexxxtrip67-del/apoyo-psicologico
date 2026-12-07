@@ -5,7 +5,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panel de Licenciado - Apoyo Psicológico</title>
+    <title>SIAP - Panel de Licenciado</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </head>
   <body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; display: flex; height: 100vh; overflow: hidden;">
@@ -17,7 +17,7 @@
             <i class="fa-solid fa-shield-heart" style="color: white; font-size: 1.25rem;"></i>
           </div>
           <div>
-            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: white;">Apoyo Psicológico</h2>
+            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: white;">SIAP</h2>
             <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Panel de Licenciado</p>
           </div>
         </div>
@@ -40,7 +40,7 @@
 
       <div style="background: white; padding: 2rem 2.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
         <div>
-          <h1 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;" id="licenciado-title">Panel de Docente</h1>
+          <h1 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;" id="licenciado-title">Panel de Docente - SIAP</h1>
           <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Informa observaciones y comentarios sobre estudiantes directamente a la psicóloga.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 1rem;">
@@ -54,14 +54,80 @@
         </div>
       </div>
 
-      <div style="background: white; padding: 2.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; max-width: 700px;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Enviar Comentario / Observación a Psicología</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Escribe qué te comentó el estudiante o la situación observada. Esto generará una alerta automática en el panel de la psicóloga.</p>
+      <div style="background: white; padding: 2.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; max-width: 760px;">
+        <h2 style="font-size: 1.3rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Enviar Comentario / Observación a Psicología</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Completa los datos de la situación observada para generar una alerta clara y precisa en el panel de la psicóloga.</p>
 
         <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-          <div>
-            <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Nombre del Estudiante</label>
-            <input type="text" id="report-student" placeholder="Ej. Natalia Ordóñez" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box;" />
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Nombre del Estudiante</label>
+              <input type="text" id="report-student" placeholder="Ej. Natalia Ordóñez" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box;" />
+            </div>
+
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Curso</label>
+              <select id="report-course" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
+                <option value="">Selecciona el curso...</option>
+                <option value="1ro Bachillerato">1ro Bachillerato</option>
+                <option value="2do Bachillerato">2do Bachillerato</option>
+                <option value="3ro BTI">3ro BTI</option>
+                <option value="Básica Superior">Básica Superior</option>
+                <option value="Otro curso">Otro curso</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Nivel de urgencia</label>
+              <select id="report-urgency" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
+                <option value="">Selecciona urgencia...</option>
+                <option value="Baja (Seguimiento)">Baja (Seguimiento)</option>
+                <option value="Media (Atención pronta)">Media (Atención pronta)</option>
+                <option value="Alta (Urgente)">Alta (Urgente)</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Motivo o tipo de situación</label>
+              <select id="report-reason" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
+                <option value="">Selecciona el motivo...</option>
+                <option value="Estrés o ansiedad académica">Estrés o ansiedad académica</option>
+                <option value="Situación familiar o personal">Situación familiar o personal</option>
+                <option value="Convivencia escolar o conflicto">Convivencia escolar o conflicto</option>
+                <option value="Cambios conductuales o emocionales">Cambios conductuales o emocionales</option>
+                <option value="Bajo rendimiento o ausentismo">Bajo rendimiento o ausentismo</option>
+                <option value="Riesgo emocional grave">Riesgo emocional grave</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Lugar o momento donde se evidenció</label>
+              <select id="report-place" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
+                <option value="">Selecciona lugar o momento...</option>
+                <option value="Aula de clases">Aula de clases</option>
+                <option value="Recreo / patio">Recreo / patio</option>
+                <option value="Tutoría o entrevista">Tutoría o entrevista</option>
+                <option value="Laboratorio o taller">Laboratorio o taller</option>
+                <option value="Entrega de tareas o evaluaciones">Entrega de tareas o evaluaciones</option>
+                <option value="Otro momento">Otro momento</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Acción inmediata tomada por el docente</label>
+              <select id="report-action" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
+                <option value="">Selecciona acción tomada...</option>
+                <option value="Escucha y conversación inicial">Escucha y conversación inicial</option>
+                <option value="Se notificó a tutoría o inspección">Se notificó a tutoría o inspección</option>
+                <option value="Se dio acompañamiento en clase">Se dio acompañamiento en clase</option>
+                <option value="Ninguna aún, requiere intervención">Ninguna aún, requiere intervención</option>
+              </select>
+            </div>
           </div>
 
           <div>
@@ -78,11 +144,29 @@
 </html>
 
 <script is:inline>
+  const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
+
+  function decryptClientData(cipherText) {
+    if (!cipherText) return '';
+    if (!String(cipherText).startsWith('ENC::')) return String(cipherText);
+    try {
+      const binary = atob(String(cipherText).slice(5));
+      const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+      }
+      return new TextDecoder().decode(out);
+    } catch (e) {
+      return '';
+    }
+  }
+
   const licName =
-    sessionStorage.getItem('licenciado_user') ||
-    sessionStorage.getItem('teacher_user') ||
-    sessionStorage.getItem('student_user') ||
-    localStorage.getItem('licenciado_user') ||
+    decryptClientData(sessionStorage.getItem('licenciado_user')) ||
+    decryptClientData(sessionStorage.getItem('teacher_user')) ||
+    decryptClientData(sessionStorage.getItem('student_user')) ||
+    decryptClientData(localStorage.getItem('licenciado_user')) ||
     'Licenciado Institucional';
 
   // Actualizar nombre e iniciales en la barra superior del panel del Licenciado
@@ -100,20 +184,43 @@
 
   window.sendReport = async function() {
     const studentInput = document.getElementById('report-student');
+    const courseSelect = document.getElementById('report-course');
+    const urgencySelect = document.getElementById('report-urgency');
+    const reasonSelect = document.getElementById('report-reason');
+    const placeSelect = document.getElementById('report-place');
+    const actionSelect = document.getElementById('report-action');
     const commentInput = document.getElementById('report-comment');
 
-    if (!studentInput.value.trim() || !commentInput.value.trim()) {
-      alert('Por favor completa el nombre del estudiante y el comentario.');
+    if (
+      !studentInput.value.trim() ||
+      !courseSelect.value ||
+      !urgencySelect.value ||
+      !reasonSelect.value ||
+      !placeSelect.value ||
+      !actionSelect.value ||
+      !commentInput.value.trim()
+    ) {
+      alert('Por favor completa todos los campos del reporte antes de enviar.');
       return;
     }
 
+    const estudianteFinal = `${studentInput.value.trim()} (${courseSelect.value})`;
+    const motivoDetallado = [
+      `Urgencia: ${urgencySelect.value}`,
+      `Motivo: ${reasonSelect.value}`,
+      `Lugar/Momento: ${placeSelect.value}`,
+      `Acción tomada: ${actionSelect.value}`,
+      `Observación: ${commentInput.value.trim()}`,
+      `(Reportado por: ${licName})`
+    ].join(' | ');
+
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/alertas/', {
+      const res = await fetch(`http://${window.location.hostname}:8000/api/alertas/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          estudiante: studentInput.value.trim(),
-          motivo: `${commentInput.value.trim()} (Reportado por: ${licName})`,
+          estudiante: estudianteFinal,
+          motivo: motivoDetallado,
           fecha: new Date().toLocaleDateString()
         })
       });
@@ -124,6 +231,11 @@
       }
 
       studentInput.value = '';
+      courseSelect.value = '';
+      urgencySelect.value = '';
+      reasonSelect.value = '';
+      placeSelect.value = '';
+      actionSelect.value = '';
       commentInput.value = '';
       alert('¡Reporte enviado con éxito! Ya está guardado en db.sqlite3.');
     } catch (e) {

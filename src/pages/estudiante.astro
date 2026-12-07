@@ -5,7 +5,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panel de Estudiante - Apoyo Psicológico</title>
+    <title>SIAP - Panel de Estudiante</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </head>
   <body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; display: flex; height: 100vh; overflow: hidden;">
@@ -18,8 +18,8 @@
             <i class="fa-solid fa-shield-heart" style="color: white; font-size: 1.25rem;"></i>
           </div>
           <div>
-            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: white;">Apoyo Psicológico</h2>
-            <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Tu bienestar importa</p>
+            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: white;">SIAP</h2>
+            <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Apoyo Psicológico</p>
           </div>
         </div>
 
@@ -35,9 +35,6 @@
           </button>
           <button type="button" onclick="window.switchTab('chat')" id="nav-chat" class="nav-btn" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
             <i class="fa-solid fa-comments"></i> Chat con IA
-          </button>
-          <button type="button" onclick="window.switchTab('reportes')" id="nav-reportes" class="nav-btn" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
-            <i class="fa-solid fa-folder-open"></i> Mis reportes
           </button>
           <button type="button" onclick="window.switchTab('perfil')" id="nav-perfil" class="nav-btn" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
             <i class="fa-solid fa-user"></i> Perfil
@@ -60,7 +57,7 @@
         <div style="background: linear-gradient(135deg, #e0e7ff 0%, #edf2f7 100%); padding: 2.5rem; border-radius: 1.5rem; border: 1px solid #c7d2fe; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <h1 id="user-greeting" style="font-size: 2rem; font-weight: 800; color: #1e1b4b; margin: 0 0 0.5rem 0;">Hola, Estudiante 👋</h1>
-            <p style="color: #312e81; font-size: 0.95rem; margin: 0 0 1.25rem 0;">Tu bienestar emocional es importante. Aquí tienes un resumen de tu progreso y herramientas de apoyo.</p>
+            <p style="color: #312e81; font-size: 0.95rem; margin: 0 0 1.25rem 0;">Bienvenido a SIAP. Tu bienestar emocional es importante; aquí tienes tus herramientas de apoyo.</p>
             <button type="button" onclick="window.switchTab('chat')" style="background: #4f46e5; color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">Ir al chat con IA &rarr;</button>
           </div>
           <div style="font-size: 4rem; color: #4f46e5; opacity: 0.75;">
@@ -150,33 +147,12 @@
         </div>
         <div id="chat-box" style="flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.25rem; overflow-y: auto; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 1rem;">
           <div style="background: white; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; width: fit-content; max-width: 80%; font-size: 0.9rem; color: #1e293b;">
-            Hola, soy tu asistente virtual de apoyo psicológico. ¿Cómo te sientes el día de hoy?
+            Hola, soy tu asistente virtual de apoyo psicológico en SIAP. ¿Cómo te sientes el día de hoy?
           </div>
         </div>
         <div style="display: flex; gap: 0.75rem;">
           <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." style="flex: 1; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; font-size: 0.95rem;" />
           <button type="button" onclick="window.sendChatMessage()" style="background: #4f46e5; color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Enviar</button>
-        </div>
-      </div>
-
-      <!-- VISTA: REPORTES -->
-      <div id="section-reportes" class="app-section" style="display: none; background: white; padding: 2.5rem; border-radius: 1.25rem; border: 1px solid #e2e8f0; flex-direction: column; gap: 1.5rem;">
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0;">Resultados de tu cuestionario</h2>
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
-          <div style="background: #f8fafc; padding: 1.5rem; border-radius: 1rem; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 1.5rem;">
-            <i class="fa-solid fa-face-smile" style="font-size: 3.5rem; color: #10b981;"></i>
-            <div>
-              <h4 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 0.5rem 0;">Tu estado emocional se encuentra en un rango estable.</h4>
-              <p style="color: #64748b; font-size: 0.85rem; margin: 0;">Continúa con tus hábitos de autocuidado y no dudes en pedir ayuda si lo necesitas.</p>
-            </div>
-          </div>
-          <div style="background: #f8fafc; padding: 1.5rem; border-radius: 1rem; border: 1px solid #e2e8f0;">
-            <h4 style="font-size: 1rem; color: #0f172a; margin: 0 0 0.5rem 0;">Recomendaciones</h4>
-            <ul style="color: #64748b; font-size: 0.85rem; padding-left: 1.2rem; margin: 0;">
-              <li>Mantén una buena rutina de sueño.</li>
-              <li>Realiza actividades relajantes.</li>
-            </ul>
-          </div>
         </div>
       </div>
 
@@ -208,15 +184,64 @@
 </html>
 
 <script is:inline>
-  const API_URL = 'http://127.0.0.1:8000/api';
-  const studentName = sessionStorage.getItem('student_user') || 'Estudiante';
+  const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
 
-  // Registrar ingreso de estudiante único para las estadísticas de la psicóloga
+  function encryptClientData(plainText) {
+    if (!plainText) return '';
+    const bytes = new TextEncoder().encode(String(plainText));
+    const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+    const xored = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) {
+      xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+    }
+    let binary = '';
+    for (let i = 0; i < xored.length; i++) {
+      binary += String.fromCharCode(xored[i]);
+    }
+    return 'ENC::' + btoa(binary);
+  }
+
+  function decryptClientData(cipherText) {
+    if (!cipherText) return '';
+    if (!String(cipherText).startsWith('ENC::')) return String(cipherText);
+    try {
+      const binary = atob(String(cipherText).slice(5));
+      const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+      }
+      return new TextDecoder().decode(out);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function readEncryptedArray(storageKey) {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return [];
+    const decrypted = decryptClientData(raw);
+    try {
+      const parsed = JSON.parse(decrypted);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeEncryptedArray(storageKey, arr) {
+    localStorage.setItem(storageKey, encryptClientData(JSON.stringify(arr)));
+  }
+
+  const API_URL = `http://${window.location.hostname}:8000/api`;
+  const studentName = decryptClientData(sessionStorage.getItem('student_user')) || 'Estudiante';
+
+  // Registrar ingreso de estudiante único cifrado para las estadísticas de la psicóloga
   if (studentName !== 'Estudiante') {
-    const visited = JSON.parse(localStorage.getItem('siap_registered_students') || '[]');
+    const visited = readEncryptedArray('siap_registered_students');
     if (!visited.includes(studentName)) {
       visited.push(studentName);
-      localStorage.setItem('siap_registered_students', JSON.stringify(visited));
+      writeEncryptedArray('siap_registered_students', visited);
     }
   }
   
@@ -228,7 +253,7 @@
 
   const avatarEl = document.getElementById('profile-avatar');
   if (avatarEl) {
-    const savedImg = localStorage.getItem('student_avatar');
+    const savedImg = decryptClientData(localStorage.getItem('student_avatar'));
     if (savedImg) {
       avatarEl.innerHTML = `<img src="${savedImg}" style="width: 100%; height: 100%; object-fit: cover;" />`;
     } else {
@@ -242,7 +267,7 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         const base64Img = e.target.result;
-        localStorage.setItem('student_avatar', base64Img);
+        localStorage.setItem('student_avatar', encryptClientData(base64Img));
         if (avatarEl) {
           avatarEl.innerHTML = `<img src="${base64Img}" style="width: 100%; height: 100%; object-fit: cover;" />`;
         }
@@ -276,20 +301,100 @@
   window.switchTab('inicio');
 
   const questionsList = [
-    { q: "¿Con qué frecuencia te sientes ansioso/a o preocupado/a?", options: ["Nunca", "Rara vez", "A veces", "Frecuentemente", "Siempre"] },
-    { q: "¿Cómo calificarías la calidad de tu sueño durante las últimas semanas?", options: ["Excelente", "Buena", "Regular", "Mala", "Muy mala"] },
-    { q: "¿Te resulta fácil concentrarte en tus actividades académicas o cotidianas?", options: ["Siempre", "Casi siempre", "A veces", "Rara vez", "Nunca"] },
-    { q: "¿Has experimentado cambios repentinos en tu estado de ánimo o irritabilidad?", options: ["Nunca", "Rara vez", "A veces", "Frecuentemente", "Constantemente"] },
-    { q: "¿Cuentas con redes de apoyo (amigos, familiares) con quienes hablar cuando lo necesitas?", options: ["Sí, totalmente", "En su mayoría", "Poco", "Casi nadie", "Nadie"] },
-    { q: "¿Sientes motivación y energía para realizar tus tareas diarias?", options: ["Mucha energía", "Adecuada", "Regular", "Poca energía", "Sin energía"] },
-    { q: "¿Experimentas síntomas físicos de estrés (dolores de cabeza, tensión muscular, fatiga)?", options: ["Nunca", "Rara vez", "A veces", "Frecuentemente", "Siempre"] },
-    { q: "¿Disfrutas de las actividades que solían apasionarte?", options: ["Siempre", "La mayoría de veces", "A veces", "Rara vez", "Nunca"] },
-    { q: "¿Te sientes abrumado/a por la cantidad de responsabilidades actuales?", options: ["Nada", "Poco", "Moderadamente", "Bastante", "Extremadamente"] },
-    { q: "¿Consideras que manejas de manera adecuada la presión de los exámenes o trabajos?", options: ["Muy bien", "Bien", "Regular", "Con dificultad", "No la manejo"] }
+    {
+      q: "Hoy en la institución, ¿qué tan cerca estás de decir 'ya no más' o 'no me importa nada', aunque no lo digas en voz alta?",
+      options: [
+        "A) Nada cerca; estoy tranquilo/a",
+        "B) Un poco, ante tareas difíciles o aburridas",
+        "C) Bastante cerca; me aguanto para no explotar o llorar",
+        "D) Ya llegué a ese punto hoy o estos días"
+      ]
+    },
+    {
+      q: "Cuando un profe explica o alguien te habla hoy, ¿qué pasa más seguido con tu atención?",
+      options: [
+        "A) Sigo el hilo normal",
+        "B) Me desconecto y noto después que no escuché",
+        "C) Mi mente está repasando un problema",
+        "D) Me cuesta concentrarme por agotamiento o sueño"
+      ]
+    },
+    {
+      q: "Si hoy te equivocas en algo, sacas una mala nota o te sale mal un plan, ¿cómo te hablas por dentro?",
+      options: [
+        "A) Me molesta un rato, pero sé que puedo mejorar",
+        "B) Me trato duro (pienso que no sirvo)",
+        "C) Me da miedo lo que dirán en casa",
+        "D) Me da igual; ya ni me esfuerzo"
+      ]
+    },
+    {
+      q: "Pensando en las cosas que normalmente te gustan (música, juegos, amigos, deporte, salir), ¿cómo sientes esas ganas hoy?",
+      options: [
+        "A) Igual que siempre; son un respiro",
+        "B) Un poco apagadas, pero las disfruto",
+        "C) Casi sin ganas; me pesa hacerlas",
+        "D) Solo las uso para no pensar, sin disfrutarlas"
+      ]
+    },
+    {
+      q: "En estos últimos días, cuando algo te molesta o te llevan la contraria, ¿cómo reacciona tu cuerpo o tu carácter?",
+      options: [
+        "A) Me molesto lo normal y lo manejo",
+        "B) Me irrito rápido por cosas pequeñas",
+        "C) Me callo, pero siento mucha rabia por dentro",
+        "D) Me bloqueo y me alejo para no discutir"
+      ]
+    },
+    {
+      q: "Pensando en cómo dormiste esta última semana, ¿qué describe mejor tus noches?",
+      options: [
+        "A) Duermo bien y amanezco descansado/a",
+        "B) Duermo poco por rutina o celular, pero rindo",
+        "C) Me cuesta dormir porque le doy vueltas a los problemas",
+        "D) Duermo mal o amanezco igual de cansado/a"
+      ]
+    },
+    {
+      q: "En estos días, ¿has sentido alguna molestia física sin estar enfermo/a (dolor de cabeza, nudo en el estómago, pecho apretado o tensión en el cuello)?",
+      options: [
+        "A) No, me siento bien",
+        "B) Solo antes de exámenes o entregas",
+        "C) Seguido en la semana, sin tener pruebas",
+        "D) Casi todos los días; siento el cuerpo cargado"
+      ]
+    },
+    {
+      q: "En los recreos, trabajos en grupo o ratos libres en la institución, ¿cómo te sientes con tus compañeros/as?",
+      options: [
+        "A) Bien, con mi grupo o conversando normal",
+        "B) Tranquilo/a, prefiero estar a mi aire",
+        "C) Incómodo/a, apartado/a o recibiendo comentarios pesados",
+        "D) Evito ciertos espacios porque me generan tensión o miedo"
+      ]
+    },
+    {
+      q: "Cuando terminan las clases y llega el momento de estar en casa, ¿qué esperas encontrar?",
+      options: [
+        "A) Un lugar tranquilo o normal",
+        "B) Reclamos, gritos o un ambiente tenso",
+        "C) Silencio frío, soledad o falta de atención",
+        "D) Exigencias o presión constante por notas y tareas"
+      ]
+    },
+    {
+      q: "Si hoy necesitaras hablar de algo que te pesa por dentro, ¿qué tan dispuesto/a estás a hacerlo ahora?",
+      options: [
+        "A) Estoy bien y tengo con quién hablar",
+        "B) Me cuesta pedir ayuda, pero aceptaría si me buscan",
+        "C) Necesito conversar pronto con la psicóloga",
+        "D) No quiero hablar ahora, aunque quise dejar esto registrado"
+      ]
+    }
   ];
 
   let currentIndex = 0;
-  const userResponses = new Array(questionsList.length).fill('A veces');
+  const userResponses = questionsList.map((item) => item.options[0]);
 
   function loadQuizQuestion() {
     const textEl = document.getElementById('q-text');
@@ -315,8 +420,8 @@
       const label = document.createElement('label');
       label.style.cssText = "display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 0.5rem 0; font-size: 0.95rem; color: #1e293b;";
       label.innerHTML = `
-        <input type="radio" name="quiz_choice" value="${opt}" ${isChecked} style="accent-color: #4f46e5; width: 18px; height: 18px;" />
-        ${opt}
+        <input type="radio" name="quiz_choice" value="${opt}" ${isChecked} style="accent-color: #4f46e5; width: 18px; height: 18px; flex-shrink: 0;" />
+        <span>${opt}</span>
       `;
       label.querySelector('input')?.addEventListener('change', () => {
         userResponses[currentIndex] = opt;
@@ -330,16 +435,17 @@
       currentIndex++;
       loadQuizQuestion();
     } else {
-      const riskWords = ['Frecuentemente', 'Siempre', 'Mala', 'Muy mala', 'Rara vez', 'Nunca', 'Constantemente', 'Poco', 'Casi nadie', 'Nadie', 'Poca energía', 'Sin energía', 'Bastante', 'Extremadamente', 'Con dificultad', 'No la manejo'];
       let riskScore = 0;
       userResponses.forEach((ans) => {
-        if (riskWords.includes(ans)) riskScore++;
+        if (ans.startsWith('C)') || ans.startsWith('D)')) {
+          riskScore++;
+        }
       });
 
       const isCritical = riskScore >= 4;
       const mensajePsicologa = isCritical
-        ? `⚠️ Cuestionario de bienestar: ${studentName} presenta indicadores emocionales de riesgo (${riskScore}/10 respuestas de alerta). Se siente mal y requiere atención.`
-        : `✅ Cuestionario de bienestar completado por ${studentName} (Estado emocional estable - ${riskScore}/10 indicadores).`;
+        ? `⚠️ Cuestionario de bienestar: ${studentName} presenta indicadores emocionales de riesgo (${riskScore}/10 respuestas en C/D). Se siente mal y requiere atención.`
+        : `✅ Cuestionario de bienestar completado por ${studentName} (Estado emocional estable - ${riskScore}/10 indicadores en C/D).`;
 
       try {
         await fetch(`${API_URL}/alertas/`, {
@@ -402,10 +508,39 @@
       const data = await res.json();
       typingMsg.remove();
 
+      const replyWrapper = document.createElement('div');
+      replyWrapper.style.cssText = "display: flex; flex-direction: column; gap: 0.5rem; max-width: 80%; width: fit-content;";
+
       const reply = document.createElement('div');
-      reply.style.cssText = "background: white; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; width: fit-content; max-width: 80%; font-size: 0.9rem; color: #1e293b; line-height: 1.45;";
+      reply.style.cssText = "background: white; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; width: fit-content; font-size: 0.9rem; color: #1e293b; line-height: 1.45;";
       reply.textContent = data.respuesta;
-      box.appendChild(reply);
+      replyWrapper.appendChild(reply);
+
+      if (data.alerta_riesgo) {
+        const opcionesDiv = document.createElement('div');
+        opcionesDiv.style.cssText = "display: flex; flex-wrap: wrap; gap: 0.5rem; background: #fef2f2; border: 1px solid #fecaca; padding: 0.65rem; border-radius: 0.75rem;";
+
+        const btnCita = document.createElement('button');
+        btnCita.type = 'button';
+        btnCita.textContent = 'Agendar cita con psicóloga';
+        btnCita.style.cssText = "background: #4f46e5; color: white; border: none; padding: 0.45rem 0.8rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; cursor: pointer;";
+        btnCita.onclick = () => window.switchTab('citas');
+
+        const btnSeguir = document.createElement('button');
+        btnSeguir.type = 'button';
+        btnSeguir.textContent = 'Seguir hablando con la IA';
+        btnSeguir.style.cssText = "background: white; color: #334155; border: 1px solid #cbd5e1; padding: 0.45rem 0.8rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; cursor: pointer;";
+        btnSeguir.onclick = () => {
+          opcionesDiv.remove();
+          input.focus();
+        };
+
+        opcionesDiv.appendChild(btnCita);
+        opcionesDiv.appendChild(btnSeguir);
+        replyWrapper.appendChild(opcionesDiv);
+      }
+
+      box.appendChild(replyWrapper);
     } catch (e) {
       typingMsg.remove();
       const errReply = document.createElement('div');

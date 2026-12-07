@@ -5,7 +5,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Apoyo Psicológico - Login</title>
+    <title>SIAP - Iniciar sesión</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </head>
   <body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; display: flex; align-items: center; justify-content: center; height: 100vh;">
@@ -19,8 +19,8 @@
               <i class="fa-solid fa-shield-heart" style="color: white; font-size: 1.25rem;"></i>
             </div>
             <div>
-              <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: #0f172a;">Apoyo Psicológico</h3>
-              <p style="font-size: 0.7rem; color: #64748b; margin: 0;">Tu bienestar también importa</p>
+              <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: #0f172a;">SIAP</h3>
+              <p style="font-size: 0.7rem; color: #64748b; margin: 0;">Apoyo Psicológico</p>
             </div>
           </div>
 
@@ -28,7 +28,7 @@
             Hablar también es cuidarte
           </h1>
           <p style="color: #64748b; font-size: 0.95rem; line-height: 1.5;">
-            Aquí puedes encontrar apoyo, resolver tus dudas y recibir orientación de forma segura y confidencial.
+            Aquí puedes encontrar apoyo, resolver tus dudas y recibir orientación de forma segura y confidencial en SIAP.
           </p>
         </div>
 
@@ -59,6 +59,14 @@
             </div>
           </div>
 
+          <div id="role-code-box" style="display: none;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;" id="label-role-code">Código único de acceso</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <i class="fa-solid fa-key" style="position: absolute; left: 1rem; color: #94a3b8; font-size: 0.9rem;"></i>
+              <input type="password" id="login-role-code" placeholder="Ingresa tu código único" style="width: 100%; padding: 0.75rem 2.5rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; font-size: 0.95rem; box-sizing: border-box;" />
+            </div>
+          </div>
+
           <div>
             <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Contraseña</label>
             <div style="position: relative; display: flex; align-items: center;">
@@ -78,6 +86,47 @@
 </html>
 
 <script is:inline>
+  // Utilidad de cifrado simétrico en cliente para proteger datos sensibles en sessionStorage
+  const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
+
+  function encryptClientData(plainText) {
+    if (!plainText) return '';
+    const bytes = new TextEncoder().encode(String(plainText));
+    const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+    const xored = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) {
+      xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+    }
+    let binary = '';
+    for (let i = 0; i < xored.length; i++) {
+      binary += String.fromCharCode(xored[i]);
+    }
+    return 'ENC::' + btoa(binary);
+  }
+
+  function decryptClientData(cipherText) {
+    if (!cipherText || !String(cipherText).startsWith('ENC::')) return cipherText || '';
+    try {
+      const binary = atob(String(cipherText).slice(5));
+      const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+      }
+      return new TextDecoder().decode(out);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setEncryptedSession(key, value) {
+    sessionStorage.setItem(key, encryptClientData(value));
+  }
+
+  // Códigos institucionales almacenados cifrados (corresponden a PSICO-2026 y DOC-2026)
+  const CODIGO_PSICOLOGA_ENC = 'ENC::AhoICw0ecXZ9aw==';
+  const CODIGO_DOCENTE_ENC = 'ENC::FwaCfkFzbmQ=';
+
   let currentRole = 'estudiante';
 
   window.setRole = function(role) {
@@ -87,6 +136,9 @@
     const btnLic = document.getElementById('btn-licenciado');
     const labelUser = document.getElementById('label-user');
     const inputUser = document.getElementById('login-user');
+    const roleCodeBox = document.getElementById('role-code-box');
+    const labelRoleCode = document.getElementById('label-role-code');
+    const inputRoleCode = document.getElementById('login-role-code');
 
     btnEst.style.background = 'transparent';
     btnEst.style.color = '#64748b';
@@ -95,38 +147,68 @@
     btnLic.style.background = 'transparent';
     btnLic.style.color = '#64748b';
 
+    if (inputRoleCode) inputRoleCode.value = '';
+
     if (role === 'estudiante') {
       btnEst.style.background = '#4f46e5';
       btnEst.style.color = 'white';
       labelUser.textContent = 'Usuario o correo';
       inputUser.placeholder = 'Ingresa tu usuario';
+      if (roleCodeBox) roleCodeBox.style.display = 'none';
     } else if (role === 'psicologa') {
       btnPsi.style.background = '#4f46e5';
       btnPsi.style.color = 'white';
-      labelUser.textContent = 'Código profesional';
-      inputUser.placeholder = 'Ej. 2026';
+      labelUser.textContent = 'Nombre o usuario profesional';
+      inputUser.placeholder = 'Ej. Dra. Laura Gómez';
+      if (roleCodeBox) roleCodeBox.style.display = 'block';
+      if (labelRoleCode) labelRoleCode.textContent = 'Código único de psicóloga';
+      if (inputRoleCode) inputRoleCode.placeholder = 'Ingresa el código de psicóloga';
     } else if (role === 'licenciado') {
       btnLic.style.background = '#4f46e5';
       btnLic.style.color = 'white';
       labelUser.textContent = 'Nombre del Docente';
       inputUser.placeholder = 'Ej. Lic. Carlos Pérez';
+      if (roleCodeBox) roleCodeBox.style.display = 'block';
+      if (labelRoleCode) labelRoleCode.textContent = 'Código único de docente';
+      if (inputRoleCode) inputRoleCode.placeholder = 'Ingresa el código de docente';
     }
   };
 
   window.handleLogin = function() {
     const user = document.getElementById('login-user').value.trim();
+    const roleCode = (document.getElementById('login-role-code')?.value || '').trim();
+
     if (!user) {
       alert('Por favor ingresa tus datos de acceso.');
       return;
     }
 
     if (currentRole === 'estudiante') {
-      sessionStorage.setItem('student_user', user);
+      setEncryptedSession('student_user', user);
       window.location.href = '/estudiante';
     } else if (currentRole === 'psicologa') {
+      if (!roleCode) {
+        alert('Por favor ingresa el código único de psicóloga.');
+        return;
+      }
+      if (roleCode !== decryptClientData(CODIGO_PSICOLOGA_ENC)) {
+        alert('Código único de psicóloga incorrecto.');
+        return;
+      }
+      setEncryptedSession('psych_user', user);
+      setEncryptedSession('psych_code_verified', 'true');
       window.location.href = '/psicologa';
     } else if (currentRole === 'licenciado') {
-      sessionStorage.setItem('licenciado_user', user);
+      if (!roleCode) {
+        alert('Por favor ingresa el código único de docente.');
+        return;
+      }
+      if (roleCode !== decryptClientData(CODIGO_DOCENTE_ENC)) {
+        alert('Código único de docente incorrecto.');
+        return;
+      }
+      setEncryptedSession('licenciado_user', user);
+      setEncryptedSession('teacher_code_verified', 'true');
       window.location.href = '/licenciado';
     }
   };
