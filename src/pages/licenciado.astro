@@ -5,241 +5,575 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SIAP - Panel de Licenciado</title>
+    <title>SIAP - Panel Docente</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  </head>
-  <body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; display: flex; height: 100vh; overflow: hidden;">
+    <style>
+      * { box-sizing: border-box; }
 
-    <aside style="width: 260px; background: #0f172a; color: white; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 1.5rem; flex-shrink: 0; box-sizing: border-box;">
-      <div>
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;">
-          <div style="width: 40px; height: 40px; background: #4f46e5; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
-            <i class="fa-solid fa-shield-heart" style="color: white; font-size: 1.25rem;"></i>
-          </div>
-          <div>
-            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: white;">SIAP</h2>
-            <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Panel de Licenciado</p>
-          </div>
-        </div>
-
-        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <button type="button" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: #4f46e5; color: white;">
-            <i class="fa-solid fa-pen-to-square"></i> Reportar Estudiante
-          </button>
-        </nav>
-      </div>
-
-      <div>
-        <a href="/" onclick="sessionStorage.clear()" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; font-size: 0.95rem;">
-          <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
-        </a>
-      </div>
-    </aside>
-
-    <main style="flex: 1; padding: 2.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 2rem; box-sizing: border-box;">
-
-      <div style="background: white; padding: 2rem 2.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
-        <div>
-          <h1 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;" id="licenciado-title">Panel de Docente - SIAP</h1>
-          <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Informa observaciones y comentarios sobre estudiantes directamente a la psicóloga.</p>
-        </div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <div style="width: 50px; height: 50px; background: #4f46e5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">
-            LC
-          </div>
-          <div>
-            <div style="font-weight: 700; color: #0f172a; font-size: 1rem;" id="licenciado-name">Docente</div>
-            <div style="font-size: 0.8rem; color: #64748b;">Rol: Licenciado Institucional</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="background: white; padding: 2.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; max-width: 760px;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Enviar Comentario / Observación a Psicología</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Completa los datos de la situación observada para generar una alerta clara y precisa en el panel de la psicóloga.</p>
-
-        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-            <div>
-              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Nombre del Estudiante</label>
-              <input type="text" id="report-student" placeholder="Ej. Natalia Ordóñez" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box;" />
-            </div>
-
-            <div>
-              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Curso</label>
-              <select id="report-course" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
-                <option value="">Selecciona el curso...</option>
-                <option value="1ro Bachillerato">1ro Bachillerato</option>
-                <option value="2do Bachillerato">2do Bachillerato</option>
-                <option value="3ro BTI">3ro BTI</option>
-                <option value="Básica Superior">Básica Superior</option>
-                <option value="Otro curso">Otro curso</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-            <div>
-              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Nivel de urgencia</label>
-              <select id="report-urgency" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
-                <option value="">Selecciona urgencia...</option>
-                <option value="Baja (Seguimiento)">Baja (Seguimiento)</option>
-                <option value="Media (Atención pronta)">Media (Atención pronta)</option>
-                <option value="Alta (Urgente)">Alta (Urgente)</option>
-              </select>
-            </div>
-
-            <div>
-              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Motivo o tipo de situación</label>
-              <select id="report-reason" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
-                <option value="">Selecciona el motivo...</option>
-                <option value="Estrés o ansiedad académica">Estrés o ansiedad académica</option>
-                <option value="Situación familiar o personal">Situación familiar o personal</option>
-                <option value="Convivencia escolar o conflicto">Convivencia escolar o conflicto</option>
-                <option value="Cambios conductuales o emocionales">Cambios conductuales o emocionales</option>
-                <option value="Bajo rendimiento o ausentismo">Bajo rendimiento o ausentismo</option>
-                <option value="Riesgo emocional grave">Riesgo emocional grave</option>
-                <option value="Otro">Otro</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-            <div>
-              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Lugar o momento donde se evidenció</label>
-              <select id="report-place" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
-                <option value="">Selecciona lugar o momento...</option>
-                <option value="Aula de clases">Aula de clases</option>
-                <option value="Recreo / patio">Recreo / patio</option>
-                <option value="Tutoría o entrevista">Tutoría o entrevista</option>
-                <option value="Laboratorio o taller">Laboratorio o taller</option>
-                <option value="Entrega de tareas o evaluaciones">Entrega de tareas o evaluaciones</option>
-                <option value="Otro momento">Otro momento</option>
-              </select>
-            </div>
-
-            <div>
-              <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Acción inmediata tomada por el docente</label>
-              <select id="report-action" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; background: white; color: #0f172a;">
-                <option value="">Selecciona acción tomada...</option>
-                <option value="Escucha y conversación inicial">Escucha y conversación inicial</option>
-                <option value="Se notificó a tutoría o inspección">Se notificó a tutoría o inspección</option>
-                <option value="Se dio acompañamiento en clase">Se dio acompañamiento en clase</option>
-                <option value="Ninguna aún, requiere intervención">Ninguna aún, requiere intervención</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Comentario u Observación del Estudiante</label>
-            <textarea id="report-comment" rows="4" placeholder="Ej. El estudiante me comentó que se siente muy preocupado por..." style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; box-sizing: border-box; resize: vertical; font-family: inherit;"></textarea>
-          </div>
-
-          <button type="button" onclick="window.sendReport()" style="background: #4f46e5; color: white; border: none; padding: 0.85rem; border-radius: 0.75rem; font-weight: 600; cursor: pointer; font-size: 1rem;">Enviar Notificación a Psicología</button>
-        </div>
-      </div>
-
-    </main>
-  </body>
-</html>
-
-<script is:inline>
-  const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
-
-  function decryptClientData(cipherText) {
-    if (!cipherText) return '';
-    if (!String(cipherText).startsWith('ENC::')) return String(cipherText);
-    try {
-      const binary = atob(String(cipherText).slice(5));
-      const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
-      const out = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #eef0ff 0%, #e5e8ff 55%, #dfe3ff 100%);
+        color: #0f172a;
+        min-height: 100vh;
+        overflow-x: hidden;
       }
-      return new TextDecoder().decode(out);
-    } catch (e) {
-      return '';
-    }
-  }
 
-  const licName =
-    decryptClientData(sessionStorage.getItem('licenciado_user')) ||
-    decryptClientData(sessionStorage.getItem('teacher_user')) ||
-    decryptClientData(sessionStorage.getItem('student_user')) ||
-    decryptClientData(localStorage.getItem('licenciado_user')) ||
-    'Licenciado Institucional';
+      .doc-shell {
+        min-height: 100vh;
+        padding: 1.25rem;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      }
 
-  // Actualizar nombre e iniciales en la barra superior del panel del Licenciado
-  const nameBadge = document.getElementById('lic-name-badge');
-  if (nameBadge) nameBadge.textContent = licName;
+      .doc-frame {
+        width: 100%;
+        max-width: 1380px;
+        min-height: calc(100vh - 2.5rem);
+        display: flex;
+        border-radius: 1.65rem;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f3f4ff 0%, #eceeff 55%, #e5e7ff 100%);
+        box-shadow: 0 24px 60px rgba(30, 27, 75, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+      }
 
-  document.querySelectorAll('div, span').forEach((el) => {
-    if (el.children.length === 0 && el.textContent.trim() === 'Docente') {
-      el.textContent = licName;
-    }
-    if (el.children.length === 0 && el.textContent.trim() === 'LC' && licName !== 'Licenciado Institucional') {
-      el.textContent = licName.substring(0, 2).toUpperCase();
-    }
-  });
+      .doc-aside {
+        position: relative;
+        width: 250px;
+        flex-shrink: 0;
+        background: linear-gradient(180deg, #090d22 0%, #111639 58%, #1d1a4e 100%);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.85rem 1.25rem;
+        overflow: hidden;
+        z-index: 10;
+      }
 
-  window.sendReport = async function() {
-    const studentInput = document.getElementById('report-student');
-    const courseSelect = document.getElementById('report-course');
-    const urgencySelect = document.getElementById('report-urgency');
-    const reasonSelect = document.getElementById('report-reason');
-    const placeSelect = document.getElementById('report-place');
-    const actionSelect = document.getElementById('report-action');
-    const commentInput = document.getElementById('report-comment');
+      .doc-aside-content { position: relative; z-index: 2; }
 
-    if (
-      !studentInput.value.trim() ||
-      !courseSelect.value ||
-      !urgencySelect.value ||
-      !reasonSelect.value ||
-      !placeSelect.value ||
-      !actionSelect.value ||
-      !commentInput.value.trim()
-    ) {
-      alert('Por favor completa todos los campos del reporte antes de enviar.');
-      return;
-    }
+      .doc-brand-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 0.95rem;
+        display: grid;
+        place-items: center;
+        font-size: 1.2rem;
+        color: #f5d0fe;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(79, 70, 229, 0.22));
+        box-shadow: 0 0 22px rgba(139, 92, 246, 0.55);
+        animation: heartBeat 2.4s ease-in-out infinite;
+        flex-shrink: 0;
+      }
 
-    const estudianteFinal = `${studentInput.value.trim()} (${courseSelect.value})`;
-    const motivoDetallado = [
-      `Urgencia: ${urgencySelect.value}`,
-      `Motivo: ${reasonSelect.value}`,
-      `Lugar/Momento: ${placeSelect.value}`,
-      `Acción tomada: ${actionSelect.value}`,
-      `Observación: ${commentInput.value.trim()}`,
-      `(Reportado por: ${licName})`
-    ].join(' | ');
+      .doc-nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.82rem 1rem;
+        border: none;
+        border-radius: 0.9rem;
+        font-weight: 600;
+        font-size: 0.94rem;
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+        background: transparent;
+        color: #94a3b8;
+        transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
 
-    try {
-      const res = await fetch(`http://${window.location.hostname}:8000/api/alertas/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          estudiante: estudianteFinal,
-          motivo: motivoDetallado,
-          fecha: new Date().toLocaleDateString()
-        })
+      .doc-nav-btn:hover { color: #ffffff; transform: translateX(3px); }
+
+      .doc-nav-btn.is-active {
+        background: linear-gradient(90deg, #5b4df5 0%, #7c5dfa 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 22px rgba(109, 93, 250, 0.42);
+      }
+
+      .doc-waves {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 190px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .wave-drift-a { animation: waveDriftA 8s ease-in-out infinite; }
+      .wave-drift-b { animation: waveDriftB 10s ease-in-out infinite; }
+
+      .doc-main {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        padding: 2rem;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .doc-header-card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(115deg, #f5f6ff 0%, #e7e8ff 55%, #ddd6fe 100%);
+        padding: 1.65rem 1.85rem 1.65rem 2.1rem;
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.25rem;
+        box-shadow: 0 14px 34px rgba(79, 70, 229, 0.1);
+      }
+
+      .doc-header-card > * { position: relative; z-index: 1; }
+
+      .doc-header-art {
+        width: 220px;
+        height: 132px;
+        flex-shrink: 0;
+        pointer-events: none;
+      }
+
+      .doc-head-breath { animation: headBreath 4.6s ease-in-out infinite; }
+      .doc-heart-beat { animation: heartBeat 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .doc-float-heart { animation: docHeartFloat 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+      .doc-card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1.75rem;
+        border-radius: 1.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08);
+      }
+
+      .doc-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .doc-label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 0.35rem;
+      }
+
+      .doc-input, .doc-select, .doc-textarea {
+        width: 100%;
+        padding: 0.72rem 0.9rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.85rem;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .doc-input:focus, .doc-select:focus, .doc-textarea:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+      }
+
+      .doc-textarea {
+        min-height: 115px;
+        resize: vertical;
+        font-family: inherit;
+      }
+
+      .doc-btn-primary {
+        background: linear-gradient(90deg, #5b21b6 0%, #6366f1 100%);
+        color: #ffffff;
+        border: none;
+        padding: 0.82rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.94rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        box-shadow: 0 10px 22px rgba(99, 102, 241, 0.32);
+        transition: transform 0.18s ease, filter 0.18s ease;
+      }
+
+      .doc-btn-primary:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+      .doc-btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+      .doc-history-item {
+        padding: 1.15rem 1.3rem;
+        border-radius: 1.1rem;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.05);
+        animation: siapFadeUp 0.24s ease-out;
+      }
+
+      #siap-toast-container {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        max-width: 360px;
+      }
+      .siap-toast {
+        padding: 0.85rem 1.1rem;
+        border-radius: 0.9rem;
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+        animation: siapFadeUp 0.22s ease-out;
+      }
+      .siap-toast-error { background: #dc2626; }
+      .siap-toast-success { background: #059669; }
+      .siap-toast-info { background: #4f46e5; }
+
+      @keyframes siapFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+      @keyframes headBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @keyframes docHeartFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes waveDriftA { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
+      @keyframes waveDriftB { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
+
+      @media (max-width: 1024px) { .doc-header-art { display: none; } }
+      @media (max-width: 860px) {
+        .doc-shell { padding: 0.5rem; }
+        .doc-frame { flex-direction: column; border-radius: 1.15rem; }
+        .doc-aside { width: 100%; }
+        .doc-main { padding: 1rem; }
+        .doc-grid-2 { grid-template-columns: 1fr; }
+        .doc-header-card { flex-direction: column; align-items: flex-start; padding-left: 1.4rem; }
+        #doc-header-title, #doc-user-name { white-space: normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="siap-toast-container" aria-live="polite"></div>
+
+    <div class="doc-shell">
+      <div class="doc-frame">
+        <!-- SIDEBAR -->
+        <aside class="doc-aside">
+          <div class="doc-aside-content">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.2rem; padding: 0 0.35rem;">
+              <div class="doc-brand-icon">
+                <i class="fa-regular fa-heart"></i>
+              </div>
+              <div>
+                <h2 style="font-size: 1.18rem; font-weight: 800; margin: 0; color: white;">SIAP</h2>
+                <p style="font-size: 0.76rem; color: #94a3b8; margin: 0;">Panel Docente</p>
+              </div>
+            </div>
+
+            <nav style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <button type="button" id="d-nav-reportar" class="doc-nav-btn is-active" onclick="window.switchDocTab('reportar')">
+                <i class="fa-solid fa-file-medical"></i> Reportar caso
+              </button>
+              <button type="button" id="d-nav-historial" class="doc-nav-btn" onclick="window.switchDocTab('historial')">
+                <i class="fa-solid fa-clock-rotate-left"></i> Mis reportes
+              </button>
+              <button type="button" id="d-nav-guia" class="doc-nav-btn" onclick="window.switchDocTab('guia')">
+                <i class="fa-solid fa-circle-info"></i> Guía rápida
+              </button>
+            </nav>
+          </div>
+
+          <div class="doc-aside-content">
+            <a href="/" onclick="sessionStorage.clear()" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; font-size: 0.94rem;">
+              <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+            </a>
+          </div>
+
+          <svg class="doc-waves" viewBox="0 0 260 190" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-drift-a" d="M-20,105 C55,62 135,140 280,82 L280,210 L-20,210 Z" fill="#4f46e5" opacity="0.38" />
+            <path class="wave-drift-b" d="M-20,138 C80,102 160,170 280,122 L280,210 L-20,210 Z" fill="#7c3aed" opacity="0.46" />
+          </svg>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="doc-main">
+          <div class="doc-header-card">
+            <div>
+              <h1 id="doc-header-title" style="font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0; white-space: nowrap;">Panel Docente - SIAP</h1>
+              <p style="color: #475569; font-size: 0.95rem; margin: 0;">Registra observaciones y alertas oportunas para el departamento de psicología.</p>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.95rem; flex-shrink: 0;">
+              <div id="doc-avatar" style="width: 52px; height: 52px; background: linear-gradient(135deg, #5b21b6, #6366f1); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);">
+                DC
+              </div>
+              <div>
+                <div id="doc-user-name" style="font-weight: 700; color: #0f172a; font-size: 1rem; white-space: nowrap;">Docente</div>
+                <div style="font-size: 0.82rem; color: #64748b;">Seguimiento escolar</div>
+              </div>
+            </div>
+
+            <svg class="doc-header-art" viewBox="0 0 260 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="docMindGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="60%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#4338ca" />
+                </linearGradient>
+                <radialGradient id="docHeartGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#c084fc" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <path class="wave-drift-a" d="M-15,112 C65,75 145,128 275,86 L275,165 L-15,165 Z" fill="#c4b5fd" opacity="0.55" />
+              <g class="doc-float-heart">
+                <path d="M98,42 C93,36 84,38 84,46 C84,54 98,63 98,63 C98,63 112,54 112,46 C112,38 103,36 98,42 Z" fill="#a5b4fc" opacity="0.9" />
+              </g>
+              <g class="doc-head-breath">
+                <path d="M148,154 C153,120 169,102 188,93 L188,75 C176,74 171,65 173,54 L159,51 L170,39 C169,12 192,0 224,0 C240,0 250,10 252,34 L252,154 Z" fill="url(#docMindGrad)" />
+                <circle class="doc-heart-beat" cx="212" cy="52" r="26" fill="url(#docHeartGlow)" />
+                <path class="doc-heart-beat" d="M212,43 C206,36 196,38 196,47 C196,55 212,65 212,65 C212,65 228,55 228,47 C228,38 218,36 212,43 Z" fill="#fdf4ff" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- VISTA: REPORTAR -->
+          <section id="d-view-reportar" class="doc-section doc-card" style="animation: siapFadeUp 0.24s ease-out;">
+            <h2 style="margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Nueva observación estudiantil</h2>
+            <p style="margin: 0 0 1.25rem; color: #64748b; font-size: 0.92rem;">Este reporte llegará directamente al panel de Psicología para su revisión.</p>
+
+            <form id="doc-report-form" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="doc-grid-2">
+                <div>
+                  <label class="doc-label" for="doc-student-name">Nombre del estudiante</label>
+                  <input id="doc-student-name" class="doc-input" type="text" placeholder="Ej. Rider Espinoza" required />
+                </div>
+                <div>
+                  <label class="doc-label" for="doc-curso">Curso / Paralelo</label>
+                  <input id="doc-curso" class="doc-input" type="text" placeholder="Ej. 3ro BTI - A" required />
+                </div>
+              </div>
+
+              <div class="doc-grid-2">
+                <div>
+                  <label class="doc-label" for="doc-nivel">Nivel de prioridad</label>
+                  <select id="doc-nivel" class="doc-select">
+                    <option value="Moderada">Moderada</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Urgente">Urgente</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="doc-label" for="doc-motivo-corto">Motivo principal</label>
+                  <select id="doc-motivo-corto" class="doc-select">
+                    <option value="Aislamiento o cambio de conducta">Aislamiento o cambio de conducta</option>
+                    <option value="Bajo rendimiento repentino">Bajo rendimiento repentino</option>
+                    <option value="Conflictos en el aula">Conflictos en el aula</option>
+                    <option value="Posible ansiedad o cansancio">Posible ansiedad o cansancio</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="doc-label" for="doc-observacion">Observación detallada</label>
+                <textarea id="doc-observacion" class="doc-textarea" placeholder="Describe brevemente lo observado en clase, fecha aproximada y contexto..." required></textarea>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button id="doc-submit-btn" type="submit" class="doc-btn-primary">
+                  <i class="fa-solid fa-paper-plane"></i> Enviar reporte a Psicología
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- VISTA: HISTORIAL -->
+          <section id="d-view-historial" class="doc-section doc-card" style="display: none; animation: siapFadeUp 0.24s ease-out;">
+            <h2 style="margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Reportes enviados</h2>
+            <p style="margin: 0 0 1.15rem; color: #64748b; font-size: 0.92rem;">Registro reciente enviado desde este equipo.</p>
+            <div id="doc-history-list" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+          </section>
+
+          <!-- VISTA: GUÍA -->
+          <section id="d-view-guia" class="doc-section doc-card" style="display: none; animation: siapFadeUp 0.24s ease-out;">
+            <h2 style="margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Guía rápida para docentes</h2>
+            <ul style="margin: 0; padding-left: 1.2rem; color: #334155; line-height: 1.7; font-size: 0.94rem;">
+              <li>Usa <strong>Urgente</strong> solo cuando exista riesgo inmediato o malestar evidente en el aula.</li>
+              <li>Incluye hechos concretos (ausencias, cambios de ánimo, participación) sin emitir diagnósticos.</li>
+              <li>El equipo de Psicología revisará el informe en su panel de alertas y reportes.</li>
+            </ul>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script is:inline>
+      const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
+      const API_URL = `http://${window.location.hostname}:8000/api`;
+      const HISTORY_KEY = 'siap_docente_reportes_local';
+
+      function encryptClientData(plainText) {
+        if (!plainText) return '';
+        const bytes = new TextEncoder().encode(String(plainText));
+        const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+        const xored = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+        let binary = '';
+        for (let i = 0; i < xored.length; i++) binary += String.fromCharCode(xored[i]);
+        return 'ENC::' + btoa(binary);
+      }
+
+      function decryptClientData(cipherText) {
+        if (!cipherText) return '';
+        if (!String(cipherText).startsWith('ENC::')) return String(cipherText);
+        try {
+          const binary = atob(String(cipherText).slice(5));
+          const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+          const out = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+          return new TextDecoder().decode(out);
+        } catch {
+          return '';
+        }
+      }
+
+      window.showToast = function(message, type = 'info') {
+        const container = document.getElementById('siap-toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = `siap-toast siap-toast-${type}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      };
+
+      const docenteName =
+        decryptClientData(sessionStorage.getItem('docente_user')) ||
+        decryptClientData(sessionStorage.getItem('teacher_user')) ||
+        'Docente';
+
+      const headerEl = document.getElementById('doc-header-title');
+      if (headerEl) headerEl.textContent = `Panel Docente - ${docenteName}`;
+      const nameEl = document.getElementById('doc-user-name');
+      if (nameEl) nameEl.textContent = docenteName;
+      const avatarEl = document.getElementById('doc-avatar');
+      if (avatarEl && docenteName !== 'Docente') {
+        const parts = docenteName.replace(/^(Lic\.?|Ing\.?|MSc\.?|Prof\.?)\s+/i, '').trim().split(/\s+/);
+        avatarEl.textContent = parts.length >= 2
+          ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+          : docenteName.substring(0, 2).toUpperCase();
+      }
+
+      window.switchDocTab = function(tab) {
+        document.querySelectorAll('.doc-section').forEach((s) => { s.style.display = 'none'; });
+        document.querySelectorAll('.doc-nav-btn').forEach((b) => b.classList.remove('is-active'));
+        const target = document.getElementById(`d-view-${tab}`);
+        if (target) {
+          target.style.display = 'block';
+          target.style.animation = 'none';
+          void target.offsetWidth;
+          target.style.animation = 'siapFadeUp 0.24s ease-out';
+        }
+        document.getElementById(`d-nav-${tab}`)?.classList.add('is-active');
+      };
+
+      function readHistory() {
+        try {
+          const parsed = JSON.parse(decryptClientData(localStorage.getItem(HISTORY_KEY)) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveHistory(items) {
+        localStorage.setItem(HISTORY_KEY, encryptClientData(JSON.stringify(items.slice(0, 30))));
+      }
+
+      function renderHistory() {
+        const box = document.getElementById('doc-history-list');
+        if (!box) return;
+        const items = readHistory();
+        if (!items.length) {
+          box.innerHTML = '<p style="color:#64748b;font-size:0.9rem;">Aún no has enviado reportes desde este equipo.</p>';
+          return;
+        }
+        box.innerHTML = '';
+        items.forEach((it) => {
+          const div = document.createElement('div');
+          div.className = 'doc-history-item';
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:center;">
+              <strong style="color:#0f172a;">${it.estudiante} · ${it.curso}</strong>
+              <span style="font-size:0.75rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:999px;background:#eef2ff;color:#4338ca;">${it.nivel}</span>
+            </div>
+            <div style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">${it.motivo}</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-top:0.35rem;">${it.fecha}</div>
+          `;
+          box.appendChild(div);
+        });
+      }
+
+      const form = document.getElementById('doc-report-form');
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('doc-submit-btn');
+        const estudiante = document.getElementById('doc-student-name')?.value.trim() || '';
+        const curso = document.getElementById('doc-curso')?.value.trim() || '';
+        const nivel = document.getElementById('doc-nivel')?.value || 'Moderada';
+        const motivoCorto = document.getElementById('doc-motivo-corto')?.value || '';
+        const observacion = document.getElementById('doc-observacion')?.value.trim() || '';
+
+        if (!estudiante || !curso || !observacion) {
+          window.showToast('Completa todos los campos obligatorios.', 'error');
+          return;
+        }
+
+        const fecha = new Date().toLocaleDateString();
+        const motivoCompleto = `Docente: ${docenteName} | Curso: ${curso} | Nivel: ${nivel} | Motivo: ${motivoCorto} | Observación: ${observacion}`;
+
+        if (btn) btn.disabled = true;
+        try {
+          const res = await fetch(`${API_URL}/alertas/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ estudiante, motivo: motivoCompleto, fecha })
+          });
+          if (!res.ok) {
+            window.showToast('No se pudo enviar el reporte a Django.', 'error');
+            return;
+          }
+
+          const history = readHistory();
+          history.unshift({ estudiante, curso, nivel, motivo: `${motivoCorto} — ${observacion}`, fecha });
+          saveHistory(history);
+          renderHistory();
+
+          form.reset();
+          window.showToast('Reporte enviado a Psicología.', 'success');
+          window.switchDocTab('historial');
+        } catch {
+          window.showToast('Error de conexión con el servidor.', 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
 
-      if (!res.ok) {
-        alert('Error al guardar en Django.');
-        return;
-      }
-
-      studentInput.value = '';
-      courseSelect.value = '';
-      urgencySelect.value = '';
-      reasonSelect.value = '';
-      placeSelect.value = '';
-      actionSelect.value = '';
-      commentInput.value = '';
-      alert('¡Reporte enviado con éxito! Ya está guardado en db.sqlite3.');
-    } catch (e) {
-      alert('No se pudo conectar con Django. Verifica que python manage.py runserver esté encendido.');
-    }
-  };
-</script>
+      renderHistory();
+    </script>
+  </body>
+</html>

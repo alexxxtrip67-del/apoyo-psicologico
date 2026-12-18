@@ -1,3 +1,14 @@
+﻿import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+for _candidate in [BASE_DIR / ".env", Path(r"C:\Users\backend-psicologia\.env")]:
+    if _candidate.exists():
+        for _line in _candidate.read_text(encoding="utf-8").splitlines():
+            _line = _line.strip()
+            if _line and not _line.startswith("#") and "=" in _line:
+                _k, _v = _line.split("=", 1)
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 """
 Django settings for config project.
 
@@ -137,3 +148,4 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+

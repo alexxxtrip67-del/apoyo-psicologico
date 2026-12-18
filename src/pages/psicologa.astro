@@ -7,426 +7,769 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIAP - Panel Profesional</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #eef0ff 0%, #e5e8ff 55%, #dfe3ff 100%);
+        color: #0f172a;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Marco flotante igual al de estudiante */
+      .psych-shell {
+        min-height: 100vh;
+        padding: 1.25rem;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      }
+
+      .psych-frame {
+        width: 100%;
+        max-width: 1380px;
+        min-height: calc(100vh - 2.5rem);
+        display: flex;
+        border-radius: 1.65rem;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f3f4ff 0%, #eceeff 55%, #e5e7ff 100%);
+        box-shadow: 0 24px 60px rgba(30, 27, 75, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+      }
+
+      /* Sidebar oscuro con ondas iguales a estudiante */
+      .psych-aside {
+        position: relative;
+        width: 250px;
+        flex-shrink: 0;
+        background: linear-gradient(180deg, #090d22 0%, #111639 58%, #1d1a4e 100%);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.85rem 1.25rem;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .psych-aside-content { position: relative; z-index: 2; }
+
+      .psych-brand-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 0.95rem;
+        display: grid;
+        place-items: center;
+        font-size: 1.2rem;
+        color: #f5d0fe;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(79, 70, 229, 0.22));
+        box-shadow: 0 0 22px rgba(139, 92, 246, 0.55);
+        animation: heartBeat 2.4s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+
+      .psych-nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.82rem 1rem;
+        border: none;
+        border-radius: 0.9rem;
+        font-weight: 600;
+        font-size: 0.94rem;
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+        background: transparent;
+        color: #94a3b8;
+        transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .psych-nav-btn:hover { color: #ffffff; transform: translateX(3px); }
+
+      .psych-nav-btn.is-active {
+        background: linear-gradient(90deg, #5b4df5 0%, #7c5dfa 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 22px rgba(109, 93, 250, 0.42);
+      }
+
+      .psych-waves {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 190px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .wave-drift-a { animation: waveDriftA 8s ease-in-out infinite; }
+      .wave-drift-b { animation: waveDriftB 10s ease-in-out infinite; }
+
+      /* Área principal */
+      .psych-main {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        padding: 2rem;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      /* Cabecera con estética tipo hero de estudiante */
+      .psych-header-card {
+        position: relative;
+        overflow: hidden;
+        padding-right: 1.5rem;
+        background: linear-gradient(115deg, #f5f6ff 0%, #e7e8ff 55%, #ddd6fe 100%);
+        padding-top: 1.65rem;
+        padding-bottom: 1.65rem;
+        padding-left: 2.1rem;
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.25rem;
+        box-shadow: 0 14px 34px rgba(79, 70, 229, 0.1);
+      }
+
+      .psych-header-card > * { position: relative; z-index: 1; }
+
+      .psych-header-art {
+        width: 220px;
+        height: 132px;
+        flex-shrink: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .psych-head-breath { animation: headBreath 4.6s ease-in-out infinite; }
+      .psych-heart-beat { animation: heartBeat 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .psych-float-heart { animation: psychHeartFloat 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+      .psych-card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1.75rem;
+        border-radius: 1.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .psych-card:hover { box-shadow: 0 16px 34px rgba(79, 70, 229, 0.12); }
+
+      .psych-metric {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1.55rem 1.65rem;
+        border-radius: 1.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .psych-metric:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px rgba(79, 70, 229, 0.14);
+      }
+
+      .psych-btn-primary {
+        background: linear-gradient(90deg, #5b21b6 0%, #6366f1 100%);
+        color: #ffffff;
+        border: none;
+        padding: 0.78rem 1.3rem;
+        border-radius: 999px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 22px rgba(99, 102, 241, 0.32);
+        transition: transform 0.18s ease, filter 0.18s ease;
+      }
+
+      .psych-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+      #siap-toast-container {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        max-width: 360px;
+      }
+      .siap-toast {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.85rem 1rem;
+        border-radius: 0.9rem;
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 500;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+        animation: siapFadeUp 0.22s ease-out;
+      }
+      .siap-toast-error { background: #dc2626; }
+      .siap-toast-success { background: #059669; }
+      .siap-toast-info { background: #4f46e5; }
+
+      @keyframes siapFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+      @keyframes headBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @keyframes psychHeartFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes waveDriftA { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
+      @keyframes waveDriftB { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
+
+      @media (max-width: 1024px) {
+        .psych-header-art { display: none; }
+      }
+
+      @media (max-width: 860px) {
+        .psych-shell { padding: 0.5rem; }
+        .psych-frame { flex-direction: column; border-radius: 1.15rem; }
+        .psych-aside { width: 100%; }
+        .psych-main { padding: 1rem; }
+        .psych-header-card { flex-direction: column; align-items: flex-start; padding-left: 1.4rem; }
+        #psych-header-title, #psych-user-name { white-space: normal; }
+      }
+    </style>
   </head>
-  <body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; display: flex; height: 100vh; overflow: hidden;">
+  <body>
+    <div class="psych-shell">
+      <div class="psych-frame">
+        <!-- CONTENEDOR DE TOASTS -->
+        <div id="siap-toast-container" aria-live="polite"></div>
 
-    <!-- PANEL LATERAL OSCURO COMPLETO -->
-    <aside style="width: 260px; background: #0f172a; color: white; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 1.5rem; flex-shrink: 0; box-sizing: border-box;">
-      <div>
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;">
-          <div style="width: 40px; height: 40px; background: #4f46e5; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <i class="fa-solid fa-shield-heart" style="color: white; font-size: 1.25rem;"></i>
-          </div>
-          <div>
-            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: white;">SIAP</h2>
-            <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Panel Profesional</p>
-          </div>
-        </div>
-
-        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <button type="button" onclick="switchPsychTab('inicio')" id="p-nav-inicio" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: #4f46e5; color: white;">
-            <i class="fa-solid fa-house"></i> Inicio
-          </button>
-          <button type="button" onclick="switchPsychTab('estudiantes')" id="p-nav-estudiantes" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
-            <i class="fa-solid fa-users"></i> Estudiantes
-          </button>
-          <button type="button" onclick="switchPsychTab('cuestionarios')" id="p-nav-cuestionarios" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
-            <i class="fa-solid fa-clipboard-list"></i> Cuestionarios
-          </button>
-          <button type="button" onclick="switchPsychTab('alertas')" id="p-nav-alertas" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
-            <i class="fa-solid fa-bell"></i> Alertas
-          </button>
-          <button type="button" onclick="switchPsychTab('reportes')" id="p-nav-reportes" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
-            <i class="fa-solid fa-folder-open"></i> Reportes
-          </button>
-          <button type="button" onclick="switchPsychTab('configuracion')" id="p-nav-configuracion" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; width: 100%; background: transparent; color: #94a3b8;">
-            <i class="fa-solid fa-gear"></i> Configuración
-          </button>
-        </nav>
-      </div>
-
-      <div>
-        <a href="/" onclick="sessionStorage.clear()" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; font-size: 0.95rem;">
-          <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
-        </a>
-      </div>
-    </aside>
-
-    <!-- ÁREA PRINCIPAL -->
-    <main style="flex: 1; padding: 2.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 2rem; box-sizing: border-box;">
-
-      <!-- CABECERA PROFESIONAL -->
-      <div style="background: white; padding: 2rem 2.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
-        <div>
-          <h1 id="psych-header-title" style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;">Panel de Control - Dra. Laura Gómez</h1>
-          <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Gestión institucional de bienestar y seguimiento estudiantil en SIAP.</p>
-        </div>
-        <div style="display: flex; align-items: center; gap: 1rem; flex-shrink: 0;">
-          <div id="psych-avatar-initials" style="width: 50px; height: 50px; background: #4f46e5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; flex-shrink: 0;">
-            LG
-          </div>
-          <div>
-            <div id="psych-user-name" style="font-weight: 700; color: #0f172a; font-size: 1rem;">Dra. Laura Gómez</div>
-            <div style="font-size: 0.8rem; color: #64748b;">Código: 2026</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VISTA: INICIO / CONTROL -->
-      <div id="p-view-inicio" class="psych-section" style="display: flex; flex-direction: column; gap: 2rem;">
-        
-        <!-- MÉTRICAS -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-          <div style="background: white; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-            <div style="font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">Total de estudiantes</div>
-            <div style="font-size: 2rem; font-weight: 800; color: #0f172a;">1248</div>
-          </div>
-          <div style="background: white; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-            <div style="font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">Cuestionarios completados</div>
-            <div style="font-size: 2rem; font-weight: 800; color: #0f172a;">1120</div>
-          </div>
-          <div style="background: white; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-            <div style="font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">Casos en seguimiento</div>
-            <div style="font-size: 2rem; font-weight: 800; color: #4f46e5;">18</div>
-          </div>
-          <div style="background: white; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-            <div style="font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">Alertas activas</div>
-            <div id="alerts-counter" style="font-size: 2rem; font-weight: 800; color: #ef4444;">3</div>
-          </div>
-        </div>
-
-        <!-- PUBLICAR HORARIOS LIBRES -->
-        <div style="background: white; padding: 2rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-          <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Registrar Día y Horario Libre (Disponibilidad)</h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 120px; gap: 1rem; align-items: end;">
-            <div>
-              <label style="font-size: 0.8rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.3rem;">Fecha / Día libre</label>
-              <input type="date" id="slot-date" style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; box-sizing: border-box;" />
+        <!-- MODAL DE INFORME / REPORTE IMPORTANTE -->
+        <div id="siap-informe-modal" onclick="if (event.target === this) window.cerrarModalInforme()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 9998; align-items: center; justify-content: center; padding: 1.25rem; backdrop-filter: blur(3px);">
+          <div style="background: #ffffff; width: 100%; max-width: 580px; border-radius: 1.4rem; padding: 1.75rem; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25); border: 1px solid #e2e8f0; max-height: 88vh; overflow-y: auto; animation: siapFadeUp 0.2s ease-out;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem;">
+              <div>
+                <span id="informe-modal-badge" style="display: inline-block; background: #4f46e5; color: white; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.45rem;">Informe</span>
+                <h3 id="informe-modal-titulo" style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #0f172a;">Detalle del Informe</h3>
+                <p id="informe-modal-meta" style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: #64748b;"></p>
+              </div>
+              <button type="button" onclick="window.cerrarModalInforme()" title="Cerrar modal" style="background: #f1f5f9; border: none; border-radius: 0.65rem; width: 34px; height: 34px; cursor: pointer; color: #334155; font-weight: 700; flex-shrink: 0;">✕</button>
             </div>
-            <div>
-              <label style="font-size: 0.8rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.3rem;">Hora</label>
-              <select id="slot-time" style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; box-sizing: border-box; background: white; color: #0f172a;">
-                <option value="">Selecciona una hora...</option>
-                <option value="07:30 - 08:10">07:30 - 08:10</option>
-                <option value="08:10 - 08:50">08:10 - 08:50</option>
-                <option value="08:50 - 09:30">08:50 - 09:30</option>
-                <option value="09:30 - 10:10">09:30 - 10:10</option>
-                <option value="10:10 - 10:50">10:10 - 10:50</option>
-                <option value="10:50 - 11:30">10:50 - 11:30</option>
-                <option value="11:30 - 12:10">11:30 - 12:10</option>
-                <option value="12:10 - 12:50">12:10 - 12:50</option>
-                <option value="12:50 - 13:30">12:50 - 13:30</option>
-                <option value="13:30 - 14:10">13:30 - 14:10</option>
-              </select>
+
+            <div style="background: #eef2ff; border-left: 4px solid #4f46e5; padding: 0.95rem 1.1rem; border-radius: 0.85rem; margin-bottom: 1.1rem;">
+              <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #4338ca; margin-bottom: 0.3rem;">
+                <i class="fa-solid fa-star"></i> Lo más importante del informe
+              </div>
+              <div id="informe-modal-destacado" style="color: #1e1b4b; font-size: 0.94rem; font-weight: 600; line-height: 1.45;"></div>
             </div>
-            <div>
-              <label style="font-size: 0.8rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.3rem;">Modalidad</label>
-              <input type="text" id="slot-mode" value="Presencial" readonly style="width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; box-sizing: border-box; background: #f1f5f9; color: #334155; font-weight: 600;" />
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.85rem; padding: 1rem 1.1rem; margin-bottom: 1.35rem;">
+              <div style="font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 0.5rem;">Información completa registrada</div>
+              <div id="informe-modal-detalle" style="color: #334155; font-size: 0.9rem; line-height: 1.55;"></div>
             </div>
-            <button type="button" onclick="window.addPsychSlot()" style="background: #4f46e5; color: white; border: none; padding: 0.7rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer;">Publicar</button>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+              <button type="button" onclick="window.cerrarModalInforme()" class="psych-btn-primary">Cerrar resumen</button>
+            </div>
           </div>
         </div>
 
-        <!-- SOLICITUDES DE CITAS EN TIEMPO REAL -->
-        <div style="background: white; padding: 2rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-          <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Solicitudes y Reservaciones de Estudiantes</h3>
-          <div id="psych-appointments-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
-        </div>
-
-        <!-- NUEVO APARTADO: REPORTES Y OBSERVACIONES DE LICENCIADOS -->
-        <div style="background: white; padding: 2rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-          <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Reportes y Observaciones de Licenciados</h3>
-          <div id="psych-teachers-reports-list" style="display: flex; flex-direction: column; gap: 1rem;">
-            <p style="color: #64748b; font-size: 0.9rem;">No hay reportes de docentes recibidos aún.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- VISTA: ESTUDIANTES -->
-      <div id="p-view-estudiantes" class="psych-section" style="display: none; background: white; padding: 2.5rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Directorio de Estudiantes</h2>
-      </div>
-
-      <!-- VISTA: CUESTIONARIOS -->
-      <div id="p-view-cuestionarios" class="psych-section" style="display: none; background: white; padding: 2.5rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Cuestionarios Institucionales</h2>
-      </div>
-
-      <!-- VISTA: ALERTAS -->
-      <div id="p-view-alertas" class="psych-section" style="display: none; background: white; padding: 2.5rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Alertas Activas</h2>
-        <div id="psych-alerts-container" style="display: flex; flex-direction: column; gap: 1rem;"></div>
-      </div>
-
-      <!-- VISTA: REPORTES -->
-      <div id="p-view-reportes" class="psych-section" style="display: none; background: white; padding: 2.5rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Reportes</h2>
-      </div>
-
-      <!-- VISTA: CONFIGURACIÓN -->
-      <div id="p-view-configuracion" class="psych-section" style="display: none; background: white; padding: 2.5rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;">
-        <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Configuración</h2>
-      </div>
-
-    </main>
-  </body>
-</html>
-
-<script is:inline>
-  const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
-
-  function decryptClientData(cipherText) {
-    if (!cipherText) return '';
-    if (!String(cipherText).startsWith('ENC::')) return String(cipherText);
-    try {
-      const binary = atob(String(cipherText).slice(5));
-      const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
-      const out = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
-      }
-      return new TextDecoder().decode(out);
-    } catch (e) {
-      return '';
-    }
-  }
-
-  function readEncryptedArray(storageKey) {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return [];
-    const decrypted = decryptClientData(raw);
-    try {
-      const parsed = JSON.parse(decrypted);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  window.switchPsychTab = function(tab) {
-    document.querySelectorAll('.psych-section').forEach((sec) => {
-      sec.style.display = 'none';
-    });
-
-    document.querySelectorAll('aside nav button').forEach((btn) => {
-      btn.style.background = 'transparent';
-      btn.style.color = '#94a3b8';
-    });
-
-    const activeView = document.getElementById('p-view-' + tab);
-    if (activeView) {
-      activeView.style.display = 'flex';
-    }
-
-    const activeBtn = document.getElementById('p-nav-' + tab);
-    if (activeBtn) {
-      activeBtn.style.background = '#4f46e5';
-      activeBtn.style.color = 'white';
-    }
-  };
-
-  const API_URL = `http://${window.location.hostname}:8000/api`;
-
-  const psychName =
-    decryptClientData(sessionStorage.getItem('psych_user')) ||
-    decryptClientData(localStorage.getItem('psych_user')) ||
-    'Dra. Laura Gómez';
-
-  const headerTitleEl = document.getElementById('psych-header-title');
-  if (headerTitleEl) headerTitleEl.textContent = `Panel de Control - ${psychName}`;
-
-  const psychNameEl = document.getElementById('psych-user-name');
-  if (psychNameEl) psychNameEl.textContent = psychName;
-
-  const psychAvatarEl = document.getElementById('psych-avatar-initials');
-  if (psychAvatarEl && psychName !== 'Dra. Laura Gómez') {
-    const cleanParts = psychName.replace(/^(Dra?\.?|Lic\.?|Psic\.?)\s+/i, '').trim().split(/\s+/);
-    const initials = cleanParts.length >= 2
-      ? `${cleanParts[0][0]}${cleanParts[1][0]}`.toUpperCase()
-      : psychName.substring(0, 2).toUpperCase();
-    psychAvatarEl.textContent = initials;
-  }
-
-  function getTodayLocalISO() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  }
-
-  function applyMinDateToSlotInput() {
-    const dateInput = document.getElementById('slot-date');
-    if (!dateInput) return;
-    const todayISO = getTodayLocalISO();
-    dateInput.setAttribute('min', todayISO);
-    if (dateInput.value && dateInput.value < todayISO) {
-      dateInput.value = '';
-    }
-  }
-
-  applyMinDateToSlotInput();
-
-  function updateMetricCards(totalEstudiantes, cuestionariosCount, casosCount, alertasCount) {
-    document.querySelectorAll('#p-view-inicio div').forEach((box) => {
-      const label = box.children[0]?.textContent?.trim();
-      const numEl = box.children[1];
-      if (!label || !numEl) return;
-
-      if (label === 'Total de estudiantes') numEl.textContent = totalEstudiantes;
-      if (label === 'Cuestionarios completados') numEl.textContent = cuestionariosCount;
-      if (label === 'Casos en seguimiento') numEl.textContent = casosCount;
-      if (label === 'Alertas activas') numEl.textContent = alertasCount;
-    });
-  }
-
-  function formatAlertMotivoHTML(motivo, textColor) {
-    if (!motivo || !motivo.includes(' | ')) {
-      return `<div style="font-size: 0.9rem; color: ${textColor}; margin-top: 0.25rem; line-height: 1.45;">${motivo}</div>`;
-    }
-
-    const parts = motivo.split(' | ').map(p => p.trim()).filter(Boolean);
-    const rows = parts.map((part) => {
-      const sepIndex = part.indexOf(':');
-      if (sepIndex > -1 && !part.startsWith('(')) {
-        const key = part.slice(0, sepIndex).trim();
-        const val = part.slice(sepIndex + 1).trim();
-        return `<div style="margin-bottom: 0.2rem;"><strong style="color: #0f172a;">${key}:</strong> ${val}</div>`;
-      }
-      return `<div style="margin-top: 0.25rem; font-size: 0.82rem; font-style: italic; opacity: 0.9;">${part}</div>`;
-    });
-
-    return `<div style="font-size: 0.88rem; color: ${textColor}; margin-top: 0.45rem; line-height: 1.45;">${rows.join('')}</div>`;
-  }
-
-  async function renderPsychDashboard() {
-    const list = document.getElementById('psych-appointments-list');
-    const teacherReportsList = document.getElementById('psych-teachers-reports-list');
-    const alertsBox = document.getElementById('psych-alerts-container');
-
-    try {
-      const [resCitas, resAlertas] = await Promise.all([
-        fetch(`${API_URL}/citas/`),
-        fetch(`${API_URL}/alertas/`)
-      ]);
-      const bookings = await resCitas.json();
-      const alerts = await resAlertas.json();
-
-      // Calcular estadísticas dinámicas reales leyendo registro cifrado
-      const registeredStudents = readEncryptedArray('siap_registered_students');
-      const uniqueNames = new Set([
-        ...registeredStudents,
-        ...bookings.map(b => b.estudiante),
-        ...alerts.map(a => a.estudiante)
-      ]);
-      const cuestionariosCompletados = alerts.filter(a => a.motivo.includes('Cuestionario de bienestar')).length;
-      const casosEnSeguimiento = bookings.length;
-      const alertasActivas = alerts.length;
-
-      updateMetricCards(uniqueNames.size, cuestionariosCompletados, casosEnSeguimiento, alertasActivas);
-
-      if (list) {
-        list.innerHTML = bookings.length === 0
-          ? '<p style="color: #64748b; font-size: 0.9rem;">No hay solicitudes de citas pendientes.</p>'
-          : '';
-        bookings.forEach((b) => {
-          const isConfirmed = b.estado === 'Confirmada';
-          const card = document.createElement('div');
-          card.style.cssText = "display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #f8fafc;";
-          card.innerHTML = `
-            <div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 1rem;">Estudiante: ${b.estudiante}</div>
-              <div style="font-size: 0.9rem; color: #4f46e5; font-weight: 600;">${b.fecha} - ${b.hora}</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Modalidad: ${b.modalidad} | Estado: <span style="font-weight:700; color:${isConfirmed ? '#10b981' : '#f59e0b'};">${b.estado || 'En espera'}</span></div>
+        <!-- PANEL LATERAL OSCURO ANIMADO -->
+        <aside class="psych-aside">
+          <div class="psych-aside-content">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.2rem; padding: 0 0.35rem;">
+              <div class="psych-brand-icon">
+                <i class="fa-regular fa-heart"></i>
+              </div>
+              <div>
+                <h2 style="font-size: 1.18rem; font-weight: 800; margin: 0; color: white;">SIAP</h2>
+                <p style="font-size: 0.76rem; color: #94a3b8; margin: 0;">Panel Profesional</p>
+              </div>
             </div>
-            ${!isConfirmed ? `<button type="button" onclick="window.confirmAppointment(${b.id})" style="background: #10b981; color: white; border: none; padding: 0.6rem 1.25rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; flex-shrink: 0;">Aceptar / Confirmar</button>` : `<span style="color: #10b981; font-weight: 600; flex-shrink: 0;">Aceptada</span>`}
-          `;
-          list.appendChild(card);
-        });
-      }
 
-      const renderAlerts = (container, items, isAlertTab) => {
+            <nav style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <button type="button" onclick="switchPsychTab('inicio')" id="p-nav-inicio" class="psych-nav-btn is-active">
+                <i class="fa-solid fa-house"></i> Inicio
+              </button>
+              <button type="button" onclick="switchPsychTab('estudiantes')" id="p-nav-estudiantes" class="psych-nav-btn">
+                <i class="fa-solid fa-users"></i> Estudiantes
+              </button>
+              <button type="button" onclick="switchPsychTab('cuestionarios')" id="p-nav-cuestionarios" class="psych-nav-btn">
+                <i class="fa-solid fa-clipboard-list"></i> Cuestionarios
+              </button>
+              <button type="button" onclick="switchPsychTab('alertas')" id="p-nav-alertas" class="psych-nav-btn">
+                <i class="fa-solid fa-bell"></i> Alertas
+              </button>
+              <button type="button" onclick="switchPsychTab('reportes')" id="p-nav-reportes" class="psych-nav-btn">
+                <i class="fa-solid fa-folder-open"></i> Reportes
+              </button>
+              <button type="button" onclick="switchPsychTab('configuracion')" id="p-nav-configuracion" class="psych-nav-btn">
+                <i class="fa-solid fa-gear"></i> Configuración
+              </button>
+            </nav>
+          </div>
+
+          <div class="psych-aside-content">
+            <a href="/" onclick="sessionStorage.clear()" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; font-size: 0.94rem;">
+              <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+            </a>
+          </div>
+
+          <svg class="psych-waves" viewBox="0 0 260 190" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-drift-a" d="M-20,105 C55,62 135,140 280,82 L280,210 L-20,210 Z" fill="#4f46e5" opacity="0.38" />
+            <path class="wave-drift-b" d="M-20,138 C80,102 160,170 280,122 L280,210 L-20,210 Z" fill="#7c3aed" opacity="0.46" />
+          </svg>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="psych-main">
+          <!-- CABECERA PROFESIONAL -->
+          <div class="psych-header-card">
+            <div>
+              <h1 id="psych-header-title" style="font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0; white-space: nowrap;">Panel de Control - Dra. Laura Gómez</h1>
+              <p style="color: #475569; font-size: 0.95rem; margin: 0;">Gestión institucional de bienestar y seguimiento estudiantil en SIAP.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.95rem; flex-shrink: 0;">
+              <div id="psych-avatar-initials" style="width: 52px; height: 52px; background: linear-gradient(135deg, #5b21b6, #6366f1); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);">
+                LG
+              </div>
+              <div>
+                <div id="psych-user-name" style="font-weight: 700; color: #0f172a; font-size: 1rem; white-space: nowrap;">Dra. Laura Gómez</div>
+                <div style="font-size: 0.82rem; color: #64748b;">Código: 2026</div>
+              </div>
+            </div>
+            <svg class="psych-header-art" viewBox="0 0 260 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="psychMindGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="60%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#4338ca" />
+                </linearGradient>
+                <radialGradient id="psychHeartGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#c084fc" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <path class="wave-drift-a" d="M-15,112 C65,75 145,128 275,86 L275,165 L-15,165 Z" fill="#c4b5fd" opacity="0.55" />
+
+              <g class="psych-float-heart">
+                <path d="M98,42 C93,36 84,38 84,46 C84,54 98,63 98,63 C98,63 112,54 112,46 C112,38 103,36 98,42 Z" fill="#a5b4fc" opacity="0.9" />
+              </g>
+
+              <g class="psych-head-breath">
+                <path d="M148,154 C153,120 169,102 188,93 L188,75 C176,74 171,65 173,54 L159,51 L170,39 C169,12 192,0 224,0 C240,0 250,10 252,34 L252,154 Z" fill="url(#psychMindGrad)" />
+                <circle class="psych-heart-beat" cx="212" cy="52" r="26" fill="url(#psychHeartGlow)" />
+                <path class="psych-heart-beat" d="M212,43 C206,36 196,38 196,47 C196,55 212,65 212,65 C212,65 228,55 228,47 C228,38 218,36 212,43 Z" fill="#fdf4ff" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- VISTA: INICIO / CONTROL -->
+          <div id="p-view-inicio" class="psych-section" style="display: flex; flex-direction: column; gap: 1.5rem; animation: siapFadeUp 0.25s ease-out;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.35rem;">
+              <div class="psych-metric">
+                <div style="font-size: 0.88rem; font-weight: 600; color: #64748b; margin-bottom: 0.45rem;">Total de estudiantes</div>
+                <div style="font-size: 2.1rem; font-weight: 800; color: #0f172a;">1248</div>
+              </div>
+              <div class="psych-metric">
+                <div style="font-size: 0.88rem; font-weight: 600; color: #64748b; margin-bottom: 0.45rem;">Cuestionarios completados</div>
+                <div style="font-size: 2.1rem; font-weight: 800; color: #0f172a;">1120</div>
+              </div>
+              <div class="psych-metric">
+                <div style="font-size: 0.88rem; font-weight: 600; color: #64748b; margin-bottom: 0.45rem;">Casos en seguimiento</div>
+                <div style="font-size: 2.1rem; font-weight: 800; color: #5b4df5;">18</div>
+              </div>
+              <div class="psych-metric">
+                <div style="font-size: 0.88rem; font-weight: 600; color: #64748b; margin-bottom: 0.45rem;">Alertas activas</div>
+                <div id="alerts-counter" style="font-size: 2.1rem; font-weight: 800; color: #ef4444;">3</div>
+              </div>
+            </div>
+
+            <div class="psych-card">
+              <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem 0;">Registrar Día y Horario Libre (Disponibilidad)</h3>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 135px; gap: 1rem; align-items: end;">
+                <div>
+                  <label style="font-size: 0.82rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.35rem;">Fecha / Día libre</label>
+                  <input type="date" id="slot-date" style="width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 0.85rem; background: #fff;" />
+                </div>
+                <div>
+                  <label style="font-size: 0.82rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.35rem;">Hora</label>
+                  <select id="slot-time" style="width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 0.85rem; background: #fff; color: #0f172a;">
+                    <option value="">Selecciona una hora...</option>
+                    <option value="07:30 - 08:10">07:30 - 08:10</option>
+                    <option value="08:10 - 08:50">08:10 - 08:50</option>
+                    <option value="08:50 - 09:30">08:50 - 09:30</option>
+                    <option value="09:30 - 10:10">09:30 - 10:10</option>
+                    <option value="10:10 - 10:50">10:10 - 10:50</option>
+                    <option value="10:50 - 11:30">10:50 - 11:30</option>
+                    <option value="11:30 - 12:10">11:30 - 12:10</option>
+                    <option value="12:10 - 12:50">12:10 - 12:50</option>
+                    <option value="12:50 - 13:30">12:50 - 13:30</option>
+                    <option value="13:30 - 14:10">13:30 - 14:10</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size: 0.82rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.35rem;">Modalidad</label>
+                  <input type="text" id="slot-mode" value="Presencial" readonly style="width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 0.85rem; background: #f1f5f9; color: #334155; font-weight: 600;" />
+                </div>
+                <button type="button" onclick="window.addPsychSlot()" class="psych-btn-primary">Publicar</button>
+              </div>
+            </div>
+
+            <div class="psych-card">
+              <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem 0;">Solicitudes y Reservaciones de Estudiantes</h3>
+              <div id="psych-appointments-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+            </div>
+
+            <div class="psych-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0;">Reportes y Observaciones de Licenciados</h3>
+                <span style="font-size: 0.8rem; color: #64748b;">Haz clic en "Ver resumen" para abrir el informe</span>
+              </div>
+              <div id="psych-teachers-reports-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                <p style="color: #64748b; font-size: 0.9rem;">No hay reportes de docentes recibidos aún.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISTA: ESTUDIANTES -->
+          <div id="p-view-estudiantes" class="psych-section psych-card" style="display: none; flex-direction: column;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem 0;">Directorio de Estudiantes</h2>
+          </div>
+
+          <!-- VISTA: CUESTIONARIOS -->
+          <div id="p-view-cuestionarios" class="psych-section psych-card" style="display: none; flex-direction: column; gap: 1rem;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;">Cuestionarios Institucionales</h2>
+              <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Alertas y resultados generados automáticamente cuando los estudiantes completan el cuestionario de bienestar.</p>
+            </div>
+            <div id="psych-cuestionarios-container" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem;">
+              <p style="color: #64748b; font-size: 0.9rem;">No hay cuestionarios registrados aún.</p>
+            </div>
+          </div>
+
+          <!-- VISTA: ALERTAS -->
+          <div id="p-view-alertas" class="psych-section psych-card" style="display: none; flex-direction: column;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem 0;">Alertas Activas</h2>
+            <div id="psych-alerts-container" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+          </div>
+
+          <!-- VISTA: REPORTES -->
+          <div id="p-view-reportes" class="psych-section psych-card" style="display: none; flex-direction: column; gap: 1rem;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;">Informes y Reportes Consolidados</h2>
+              <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Selecciona cualquier informe para revisar lo más importante en una ventana modal.</p>
+            </div>
+            <div id="psych-reportes-list" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem;">
+              <p style="color: #64748b; font-size: 0.9rem;">No hay informes registrados aún.</p>
+            </div>
+          </div>
+
+          <!-- VISTA: CONFIGURACIÓN -->
+          <div id="p-view-configuracion" class="psych-section psych-card" style="display: none; flex-direction: column;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem 0;">Configuración</h2>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script is:inline>
+      const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
+      let lastToastMsg = '';
+      let lastToastTime = 0;
+
+      window.showToast = function(message, type = 'info') {
+        const now = Date.now();
+        if (message === lastToastMsg && now - lastToastTime < 1500) return;
+        lastToastMsg = message;
+        lastToastTime = now;
+
+        const container = document.getElementById('siap-toast-container');
         if (!container) return;
-        container.innerHTML = items.length === 0
-          ? '<p style="color: #64748b; font-size: 0.9rem;">No hay registros aún.</p>'
-          : '';
-        items.forEach((a) => {
-          const isQuiz = a.motivo.includes('Cuestionario de bienestar');
-          const bg = isQuiz ? '#fef3c7' : (isAlertTab ? '#fef2f2' : '#fff1f2');
-          const border = isQuiz ? '#f59e0b' : (isAlertTab ? '#fca5a5' : '#fecdd3');
-          const titleColor = isQuiz ? '#92400e' : '#9f1239';
-          const textColor = isQuiz ? '#78350f' : '#881337';
-          const badgeBg = isQuiz ? '#d97706' : '#e11d48';
-          const badgeText = isQuiz ? 'Cuestionario' : 'Reporte Docente';
 
-          const card = document.createElement('div');
-          card.style.cssText = `padding: 1.25rem; background: ${bg}; border: 1px solid ${border}; border-radius: 0.75rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;`;
-          card.innerHTML = `
-            <div style="flex: 1; min-width: 0;">
-              <div style="font-weight: 700; color: ${titleColor}; font-size: 1rem;">Estudiante: ${a.estudiante}</div>
-              ${formatAlertMotivoHTML(a.motivo, textColor)}
-              <div style="font-size: 0.75rem; color: ${titleColor}; margin-top: 0.5rem;">Fecha: ${a.fecha}</div>
-            </div>
-            <span style="background: ${badgeBg}; color: white; padding: 0.4rem 0.9rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; flex-shrink: 0; white-space: nowrap;">${badgeText}</span>
-          `;
-          container.appendChild(card);
-        });
+        const toast = document.createElement('div');
+        toast.className = `siap-toast siap-toast-${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 250);
+        }, 3200);
       };
 
-      const docenteReports = alerts.filter(a => !a.motivo.includes('Cuestionario de bienestar'));
-      renderAlerts(teacherReportsList, docenteReports, false);
-      renderAlerts(alertsBox, alerts, true);
-    } catch (e) {
-      console.error('Error conectando a Django:', e);
-    }
-  }
+      function extraerLoMasImportante(alerta) {
+        const motivo = String(alerta?.motivo || '');
+        const parts = motivo.split(' | ').map(p => p.trim()).filter(Boolean);
+        const clavesPrioritarias = ['Nivel', 'Riesgo', 'Prioridad', 'Motivo', 'Observación', 'Diagnóstico', 'Resultado'];
+        for (const clave of clavesPrioritarias) {
+          const encontrado = parts.find(p => p.toLowerCase().startsWith(clave.toLowerCase() + ':'));
+          if (encontrado) return encontrado;
+        }
+        return parts[0] || motivo || 'Sin observaciones registradas.';
+      }
 
-  window.confirmAppointment = async function(id) {
-    await fetch(`${API_URL}/citas/${id}/`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ estado: 'Confirmada' })
-    });
-    renderPsychDashboard();
-    alert('¡Cita aceptada y confirmada!');
-  };
+      window.abrirModalInforme = function(alerta) {
+        const modal = document.getElementById('siap-informe-modal');
+        const badgeEl = document.getElementById('informe-modal-badge');
+        const titleEl = document.getElementById('informe-modal-titulo');
+        const metaEl = document.getElementById('informe-modal-meta');
+        const destacadoEl = document.getElementById('informe-modal-destacado');
+        const detalleEl = document.getElementById('informe-modal-detalle');
+        if (!modal || !alerta) return;
 
-  window.addPsychSlot = async function() {
-    const dateInput = document.getElementById('slot-date');
-    const timeInput = document.getElementById('slot-time');
-    const modeInput = document.getElementById('slot-mode');
-    const modalidadValor = (modeInput?.value || 'Presencial').trim();
+        const isQuiz = String(alerta.motivo || '').includes('Cuestionario de bienestar');
+        if (badgeEl) {
+          badgeEl.textContent = isQuiz ? 'Cuestionario de Bienestar' : 'Informe de Licenciado';
+          badgeEl.style.background = isQuiz ? '#d97706' : '#e11d48';
+        }
+        if (titleEl) titleEl.textContent = `Estudiante: ${alerta.estudiante || 'Sin nombre'}`;
+        if (metaEl) metaEl.textContent = `Fecha de registro: ${alerta.fecha || 'Reciente'}`;
+        if (destacadoEl) destacadoEl.textContent = extraerLoMasImportante(alerta);
+        if (detalleEl) detalleEl.innerHTML = formatAlertMotivoHTML(alerta.motivo, '#334155');
+        modal.style.display = 'flex';
+      };
 
-    if (!dateInput.value || !timeInput.value) {
-      return alert('Selecciona una fecha y una hora.');
-    }
+      window.cerrarModalInforme = function() {
+        const modal = document.getElementById('siap-informe-modal');
+        if (modal) modal.style.display = 'none';
+      };
 
-    const todayISO = getTodayLocalISO();
-    dateInput.setAttribute('min', todayISO);
-    if (dateInput.value < todayISO) {
-      return alert('Solo puedes publicar fechas actuales o futuras (no se permiten fechas pasadas).');
-    }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') window.cerrarModalInforme();
+      });
 
-    const res = await fetch(`${API_URL}/horarios/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fecha: dateInput.value,
-        hora: timeInput.value,
-        modalidad: modalidadValor
-      })
-    });
+      function decryptClientData(cipherText) {
+        if (!cipherText) return '';
+        if (!String(cipherText).startsWith('ENC::')) return String(cipherText);
+        try {
+          const binary = atob(String(cipherText).slice(5));
+          const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+          const out = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
+          return new TextDecoder().decode(out);
+        } catch {
+          return '';
+        }
+      }
 
-    if (!res.ok) return alert('Error al guardar el horario.');
-    dateInput.value = '';
-    timeInput.value = '';
-    if (modeInput) modeInput.value = 'Presencial';
-    applyMinDateToSlotInput();
-    alert('¡Horario libre guardado en db.sqlite3!');
-    renderPsychDashboard();
-  };
+      function readEncryptedArray(storageKey) {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(decryptClientData(raw));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
 
-  setInterval(renderPsychDashboard, 3000);
-  renderPsychDashboard();
-</script>
+      window.switchPsychTab = function(tab) {
+        document.querySelectorAll('.psych-section').forEach((sec) => { sec.style.display = 'none'; });
+        document.querySelectorAll('.psych-nav-btn').forEach((btn) => btn.classList.remove('is-active'));
+
+        const activeView = document.getElementById('p-view-' + tab);
+        if (activeView) {
+          activeView.style.display = 'flex';
+          activeView.style.animation = 'none';
+          void activeView.offsetWidth;
+          activeView.style.animation = 'siapFadeUp 0.24s ease-out';
+        }
+        document.getElementById('p-nav-' + tab)?.classList.add('is-active');
+      };
+
+      const API_URL = `http://${window.location.hostname}:8000/api`;
+      const psychName =
+        decryptClientData(sessionStorage.getItem('psych_user')) ||
+        decryptClientData(localStorage.getItem('psych_user')) ||
+        'Dra. Laura Gómez';
+
+      const headerTitleEl = document.getElementById('psych-header-title');
+      if (headerTitleEl) headerTitleEl.textContent = `Panel de Control - ${psychName}`;
+
+      const psychNameEl = document.getElementById('psych-user-name');
+      if (psychNameEl) psychNameEl.textContent = psychName;
+
+      const psychAvatarEl = document.getElementById('psych-avatar-initials');
+      if (psychAvatarEl && psychName !== 'Dra. Laura Gómez') {
+        const cleanParts = psychName.replace(/^(Dra?\.?|Lic\.?|Psic\.?)\s+/i, '').trim().split(/\s+/);
+        psychAvatarEl.textContent = cleanParts.length >= 2
+          ? `${cleanParts[0][0]}${cleanParts[1][0]}`.toUpperCase()
+          : psychName.substring(0, 2).toUpperCase();
+      }
+
+      function getTodayLocalISO() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+
+      const dateInputEl = document.getElementById('slot-date');
+      if (dateInputEl) dateInputEl.setAttribute('min', getTodayLocalISO());
+
+      function updateMetricCards(totalEstudiantes, cuestionariosCount, casosCount, alertasCount) {
+        document.querySelectorAll('#p-view-inicio .psych-metric').forEach((box) => {
+          const label = box.children[0]?.textContent?.trim();
+          const numEl = box.children[1];
+          if (!label || !numEl) return;
+          if (label === 'Total de estudiantes') numEl.textContent = totalEstudiantes;
+          if (label === 'Cuestionarios completados') numEl.textContent = cuestionariosCount;
+          if (label === 'Casos en seguimiento') numEl.textContent = casosCount;
+          if (label === 'Alertas activas') numEl.textContent = alertasCount;
+        });
+      }
+
+      function formatAlertMotivoHTML(motivo, textColor) {
+        if (!motivo || !motivo.includes(' | ')) {
+          return `<div style="font-size: 0.9rem; color: ${textColor}; margin-top: 0.25rem; line-height: 1.45;">${motivo}</div>`;
+        }
+        const parts = motivo.split(' | ').map(p => p.trim()).filter(Boolean);
+        return `<div style="font-size: 0.88rem; color: ${textColor}; margin-top: 0.45rem; line-height: 1.45;">${parts.join('<br>')}</div>`;
+      }
+
+      async function renderPsychDashboard() {
+        const list = document.getElementById('psych-appointments-list');
+        const teacherReportsList = document.getElementById('psych-teachers-reports-list');
+        const alertsBox = document.getElementById('psych-alerts-container');
+        const cuestionariosBox = document.getElementById('psych-cuestionarios-container');
+        const reportesTabBox = document.getElementById('psych-reportes-list');
+
+        try {
+          const [resCitas, resAlertas] = await Promise.all([
+            fetch(`${API_URL}/citas/`),
+            fetch(`${API_URL}/alertas/`)
+          ]);
+          const bookings = await resCitas.json();
+          const alerts = await resAlertas.json();
+
+          const registeredStudents = readEncryptedArray('siap_registered_students');
+          const uniqueNames = new Set([
+            ...registeredStudents,
+            ...bookings.map(b => b.estudiante),
+            ...alerts.map(a => a.estudiante)
+          ]);
+
+          const quizReports = alerts.filter(a => String(a.motivo || '').includes('Cuestionario de bienestar'));
+          const docenteReports = alerts.filter(a => !String(a.motivo || '').includes('Cuestionario de bienestar'));
+
+          updateMetricCards(uniqueNames.size, quizReports.length, bookings.length, docenteReports.length);
+
+          if (list) {
+            list.innerHTML = bookings.length === 0
+              ? '<p style="color: #64748b; font-size: 0.9rem;">No hay solicitudes de citas pendientes.</p>'
+              : '';
+            bookings.forEach((b, idx) => {
+              const isConfirmed = b.estado === 'Confirmada';
+              const card = document.createElement('div');
+              card.style.cssText = `display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 1.35rem; border: 1px solid #e2e8f0; border-radius: 1.1rem; background: #ffffff; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.05); animation: siapFadeUp 0.22s ease-out ${Math.min(idx * 40, 200)}ms both;`;
+              card.innerHTML = `
+                <div>
+                  <div style="font-weight: 700; color: #0f172a; font-size: 1rem;">Estudiante: ${b.estudiante}</div>
+                  <div style="font-size: 0.9rem; color: #5b4df5; font-weight: 600;">${b.fecha} - ${b.hora}</div>
+                  <div style="font-size: 0.8rem; color: #64748b;">Modalidad: ${b.modalidad} | Estado: <span style="font-weight:700; color:${isConfirmed ? '#059669' : '#d97706'};">${b.estado || 'En espera'}</span></div>
+                </div>
+                ${!isConfirmed ? `<button type="button" onclick="window.confirmAppointment(${b.id})" style="background: linear-gradient(90deg,#059669,#10b981); color: white; border: none; padding: 0.6rem 1.25rem; border-radius: 999px; font-weight: 700; cursor: pointer; flex-shrink: 0;">Aceptar / Confirmar</button>` : `<span style="color: #059669; font-weight: 700; flex-shrink: 0;">Aceptada</span>`}
+              `;
+              list.appendChild(card);
+            });
+          }
+
+          const renderAlerts = (container, items, isAlertTab) => {
+            if (!container) return;
+            container.innerHTML = items.length === 0
+              ? '<p style="color: #64748b; font-size: 0.9rem;">No hay registros aún.</p>'
+              : '';
+            items.forEach((a, idx) => {
+              const isQuiz = String(a.motivo || '').includes('Cuestionario de bienestar');
+              const bg = isQuiz ? '#fef3c7' : (isAlertTab ? '#fef2f2' : '#fff1f2');
+              const border = isQuiz ? '#f59e0b' : (isAlertTab ? '#fca5a5' : '#fecdd3');
+              const titleColor = isQuiz ? '#92400e' : '#9f1239';
+              const textColor = isQuiz ? '#78350f' : '#881337';
+              const badgeBg = isQuiz ? '#d97706' : '#e11d48';
+              const badgeText = isQuiz ? 'Cuestionario' : 'Reporte Docente';
+
+              const card = document.createElement('div');
+              card.style.cssText = `padding: 1.25rem; background: ${bg}; border: 1px solid ${border}; border-radius: 1.1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; animation: siapFadeUp 0.22s ease-out ${Math.min(idx * 40, 200)}ms both;`;
+              card.innerHTML = `
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-weight: 700; color: ${titleColor}; font-size: 1rem;">Estudiante: ${a.estudiante}</div>
+                  ${formatAlertMotivoHTML(a.motivo, textColor)}
+                  <div style="font-size: 0.75rem; color: ${titleColor}; margin-top: 0.5rem;">Fecha: ${a.fecha}</div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; flex-shrink: 0;">
+                  <span style="background: ${badgeBg}; color: white; padding: 0.35rem 0.85rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">${badgeText}</span>
+                  <button type="button" class="btn-ver-modal-informe" style="background: #0f172a; color: white; border: none; padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer;">
+                    <i class="fa-solid fa-eye"></i> Ver resumen
+                  </button>
+                </div>
+              `;
+              card.querySelector('.btn-ver-modal-informe')?.addEventListener('click', () => window.abrirModalInforme(a));
+              container.appendChild(card);
+            });
+          };
+
+          renderAlerts(teacherReportsList, docenteReports, false);
+          renderAlerts(alertsBox, docenteReports, true);
+          renderAlerts(cuestionariosBox, quizReports, false);
+          renderAlerts(reportesTabBox, alerts, false);
+        } catch (e) {
+          console.error('Error conectando a Django:', e);
+        }
+      }
+
+      window.confirmAppointment = async function(id) {
+        await fetch(`${API_URL}/citas/${id}/`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ estado: 'Confirmada' })
+        });
+        renderPsychDashboard();
+        window.showToast('¡Cita aceptada y confirmada!', 'success');
+      };
+
+      window.addPsychSlot = async function() {
+        const dateInput = document.getElementById('slot-date');
+        const timeInput = document.getElementById('slot-time');
+        const modeInput = document.getElementById('slot-mode');
+
+        const fecha = dateInput?.value?.trim() || '';
+        const hora = timeInput?.value?.trim() || '';
+        const modalidad = modeInput?.value?.trim() || 'Presencial';
+
+        if (!fecha || !hora) {
+          window.showToast('Selecciona una fecha y una hora libre.', 'error');
+          return;
+        }
+        if (fecha < getTodayLocalISO()) {
+          window.showToast('No puedes publicar horarios en fechas pasadas.', 'error');
+          return;
+        }
+
+        try {
+          const res = await fetch(`${API_URL}/horarios/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fecha, hora, modalidad })
+          });
+          if (!res.ok) {
+            window.showToast('No se pudo publicar el horario.', 'error');
+            return;
+          }
+          if (dateInput) dateInput.value = '';
+          if (timeInput) timeInput.value = '';
+          window.showToast('¡Horario libre publicado!', 'success');
+          renderPsychDashboard();
+        } catch {
+          window.showToast('Error al conectar con Django.', 'error');
+        }
+      };
+
+      renderPsychDashboard();
+      setInterval(renderPsychDashboard, 4000);
+    </script>
+  </body>
+</html>

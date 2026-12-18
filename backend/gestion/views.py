@@ -1,13 +1,17 @@
-import time
 import os
+from pathlib import Path
+from dotenv import load_dotenv
 from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from google import genai
 from .models import Horario, Cita, Alerta
 from .serializers import HorarioSerializer, CitaSerializer, AlertaSerializer
+from .validators import validar_cedula_ecuatoriana, tiene_patron_no_permitido
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR.parent / ".env")
 
 PALABRAS_RIESGO = [
     "matar",
@@ -50,7 +54,11 @@ def chat_psicologico(request):
     es_riesgo = detectar_riesgo(mensaje_usuario)
 
     try:
-        client = genai.Client(api_key=GEMINI_API_KEY)
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            raise ValueError("No se encontró GEMINI_API_KEY en el archivo .env")
+
+        client = genai.Client(api_key=api_key)
         instruccion = (
             "Eres un asistente de apoyo emocional cercano, cálido y humano para estudiantes de bachillerato. "
             "Tu propósito es escuchar, validar lo que sienten y acompañar con calma, como una conversación real y respetuosa. "
@@ -62,8 +70,7 @@ def chat_psicologico(request):
             "Solo si percibes riesgo grave, autolesión o crisis emocional fuerte, sugiere con empatía hablar con la psicóloga escolar o un adulto de confianza."
         )
 
-        # Pon primero el modelo que imprimió RESPUESTA EXITOSA en tu terminal
-        modelos = ['gemini-3.5-flash-lite', 'gemini-3.8-flash']
+        modelos = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash']        
         response = None
         ultimo_error = None
 
@@ -73,13 +80,12 @@ def chat_psicologico(request):
                     model=modelo,
                     contents=f"{instruccion}\n\nEstudiante: {mensaje_usuario}"
                 )
+                print("RESPUESTA EXITOSA CON MODELO:", modelo)
                 break
             except Exception as e:
                 ultimo_error = e
-                error_str = str(e)
-                if '404' in error_str or 'NOT_FOUND' in error_str or '503' in error_str or 'UNAVAILABLE' in error_str:
-                    continue
-                raise e
+                print(f"FALLO CON MODELO {modelo}:", e)
+                continue
 
         if response is None:
             raise ultimo_error
