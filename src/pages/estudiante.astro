@@ -89,11 +89,9 @@
                 </radialGradient>
               </defs>
 
-              <!-- Ondas lavanda del banner -->
               <path class="hero-wave-1" d="M-20,185 C85,120 190,205 395,125 L395,260 L-20,260 Z" fill="#c4b5fd" opacity="0.52" />
               <path class="hero-wave-2" d="M-20,210 C110,165 215,235 395,175 L395,260 L-20,260 Z" fill="#a78bfa" opacity="0.35" />
 
-              <!-- Corazones flotantes -->
               <g class="float-heart-1">
                 <path d="M150,74 C141,63 125,66 125,80 C125,94 150,109 150,109 C150,109 175,94 175,80 C175,66 159,63 150,74 Z" fill="#9398f8" opacity="0.85" />
               </g>
@@ -101,11 +99,9 @@
                 <path d="M198,124 C192,117 182,119 182,128 C182,137 198,146 198,146 C198,146 214,137 214,128 C214,119 204,117 198,124 Z" fill="#818cf8" opacity="0.72" />
               </g>
 
-              <!-- Silueta con cerebro y corazón latiendo -->
               <g class="head-breath">
                 <path d="M236,252 C244,195 270,165 302,150 L302,120 C282,118 274,104 276,86 L254,80 L272,60 C270,12 308,-8 358,-8 C374,-8 384,6 386,44 L386,252 Z" fill="url(#heroHeadGrad)" />
                 <path d="M286,88 C286,44 318,20 356,20 C370,20 380,30 384,48 C386,84 370,118 338,130 C306,136 286,116 286,88 Z" fill="#1e1b4b" opacity="0.48" />
-                <!-- Contorno cerebral sutil -->
                 <path d="M298,84 C298,54 322,36 350,36 C364,36 374,46 376,62 C378,88 364,112 338,118 C312,122 298,106 298,84 Z" fill="none" stroke="#ddd6fe" stroke-width="2.2" stroke-dasharray="14 6" opacity="0.7" />
                 <circle class="heart-beat" cx="338" cy="78" r="42" fill="url(#heartAura)" />
                 <path class="heart-beat" d="M338,63 C328,51 313,55 313,69 C313,82 338,98 338,98 C338,98 363,82 363,69 C363,55 348,51 338,63 Z" fill="#fdf4ff" />
@@ -114,7 +110,6 @@
           </div>
 
           <div class="siap-cards">
-            <!-- Tarjeta 1 -->
             <article class="siap-card siap-card-animada">
               <div class="siap-icon icon-violet">
                 <i class="fa-solid fa-clipboard-list"></i>
@@ -132,7 +127,6 @@
               </div>
             </article>
 
-            <!-- Tarjeta 2 -->
             <article class="siap-card siap-card-animada">
               <div class="siap-icon icon-mint">
                 <i class="fa-solid fa-spa"></i>
@@ -150,7 +144,6 @@
               </div>
             </article>
 
-            <!-- Tarjeta 3 -->
             <article class="siap-card siap-card-animada">
               <div class="siap-icon icon-blue">
                 <i class="fa-solid fa-robot"></i>
@@ -170,16 +163,34 @@
           </div>
         </section>
 
-        <!-- CUESTIONARIO -->
+        <!-- CUESTIONARIO MEJORADO -->
         <section id="section-cuestionario" class="app-section" style="display:none;">
-          <div class="siap-panel">
+          <div class="siap-section-banner">
+            <div>
+              <span class="siap-profile-pill"><i class="fa-solid fa-heart-pulse"></i> Autoevaluación confidencial</span>
+              <h2>Cuestionario emocional</h2>
+              <p>Responde con sinceridad cómo te has sentido hoy. Al finalizar, el resumen apoya al área de Psicología.</p>
+            </div>
+            <div class="siap-citas-kpis">
+              <div class="siap-kpi-chip">
+                <strong id="q-answered-count">10</strong>
+                <span>Listas</span>
+              </div>
+              <div class="siap-kpi-chip">
+                <strong>10</strong>
+                <span>Total</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="siap-panel siap-quiz-card">
             <div class="siap-quiz-top">
-              <span id="q-counter">Pregunta 1 de 10</span>
+              <span id="q-counter" class="siap-badge-soft">Pregunta 1 de 10</span>
               <div class="siap-progress-track">
                 <div id="q-progress"></div>
               </div>
             </div>
-            <h2 id="q-text"></h2>
+            <h3 id="q-text" class="siap-quiz-question"></h3>
             <div id="q-options" class="siap-quiz-options"></div>
             <div class="siap-quiz-actions">
               <button id="btn-prev-q" type="button" class="siap-btn-secondary" onclick="window.prevQuestion()">← Anterior</button>
@@ -188,41 +199,147 @@
           </div>
         </section>
 
-        <!-- CITAS -->
-        <section id="section-citas" class="app-section siap-citas-grid" style="display:none;">
-          <div class="siap-panel">
-            <h2>Horarios disponibles</h2>
-            <div id="student-slots-list" class="siap-stack"></div>
+        <!-- CITAS MEJORADAS -->
+        <section id="section-citas" class="app-section" style="display:none;">
+          <div class="siap-section-banner">
+            <div>
+              <span class="siap-profile-pill"><i class="fa-solid fa-calendar-heart"></i> Agenda estudiantil</span>
+              <h2>Citas con Psicóloga</h2>
+              <p>Consulta los bloques habilitados por Psicología y revisa el estado de tus reservas.</p>
+            </div>
+            <div class="siap-citas-kpis">
+              <div class="siap-kpi-chip">
+                <strong id="citas-kpi-libres">0</strong>
+                <span>Libres</span>
+              </div>
+              <div class="siap-kpi-chip">
+                <strong id="citas-kpi-mias">0</strong>
+                <span>Mis citas</span>
+              </div>
+            </div>
           </div>
-          <div class="siap-panel">
-            <h2>Mis citas</h2>
-            <div id="my-appointments" class="siap-stack"></div>
-          </div>
-        </section>
 
-        <!-- CHAT -->
-        <section id="section-chat" class="app-section" style="display:none;">
-          <div class="siap-panel siap-chat-panel">
-            <h2>Chat confidencial con IA</h2>
-            <div id="chat-box" class="siap-chat-box"></div>
-            <div class="siap-chat-bar">
-              <input id="chat-input" type="text" placeholder="Escribe cómo te sientes hoy..." />
-              <button type="button" class="siap-cta cta-blue" onclick="window.sendChatMessage()">Enviar</button>
+          <div class="siap-citas-grid">
+            <div class="siap-panel siap-citas-panel">
+              <div class="siap-panel-head">
+                <div>
+                  <h3>Horarios disponibles</h3>
+                  <p>Selecciona un bloque para solicitar atención.</p>
+                </div>
+                <span class="siap-badge-soft"><i class="fa-regular fa-clock"></i> Agenda</span>
+              </div>
+              <div id="student-slots-list" class="siap-stack"></div>
+            </div>
+
+            <div class="siap-panel siap-citas-panel">
+              <div class="siap-panel-head">
+                <div>
+                  <h3>Mis citas</h3>
+                  <p>Seguimiento de solicitudes y confirmaciones.</p>
+                </div>
+                <span class="siap-badge-soft"><i class="fa-solid fa-check-double"></i> Estado</span>
+              </div>
+              <div id="my-appointments" class="siap-stack"></div>
             </div>
           </div>
         </section>
 
-        <!-- PERFIL -->
+        <!-- CHAT MEJORADO -->
+        <section id="section-chat" class="app-section" style="display:none;">
+          <div class="siap-section-banner">
+            <div>
+              <span class="siap-profile-pill"><i class="fa-solid fa-sparkles"></i> Acompañamiento inicial</span>
+              <h2>Chat confidencial con IA</h2>
+              <p>Un espacio seguro para expresar lo que sientes. Si necesitas orientación humana, puedes agendar con Psicología.</p>
+            </div>
+            <button type="button" class="siap-btn-secondary" onclick="window.clearChatBox()">
+              <i class="fa-solid fa-rotate-left"></i> Limpiar chat
+            </button>
+          </div>
+
+          <div class="siap-panel siap-chat-panel">
+            <div class="siap-chat-topbar">
+              <div class="siap-chat-status">
+                <span class="siap-status-dot"></span>
+                <strong>Asistente SIAP</strong>
+                <span>· Respuesta orientativa</span>
+              </div>
+              <div class="siap-chat-prompts">
+                <button type="button" class="siap-prompt-chip" onclick="window.useQuickPrompt('Hoy me siento con mucho estrés por clases')">Estrés por clases</button>
+                <button type="button" class="siap-prompt-chip" onclick="window.useQuickPrompt('Me cuesta dormir últimamente')">Problemas para dormir</button>
+                <button type="button" class="siap-prompt-chip" onclick="window.useQuickPrompt('Solo quiero desahogarme un momento')">Desahogarme</button>
+              </div>
+            </div>
+
+            <div id="chat-box" class="siap-chat-box"></div>
+
+            <div class="siap-chat-bar">
+              <input id="chat-input" type="text" placeholder="Escribe cómo te sientes hoy..." />
+              <button type="button" class="siap-cta cta-blue" onclick="window.sendChatMessage()">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Enviar</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PERFIL MEJORADO -->
         <section id="section-perfil" class="app-section" style="display:none;">
-          <div class="siap-panel siap-profile-panel">
-            <div id="profile-avatar" class="siap-avatar">ES</div>
-            <div class="siap-profile-fields">
-              <label for="profile-name">Nombre del estudiante</label>
-              <input id="profile-name" type="text" readonly />
-              <label class="siap-upload-btn">
-                Cambiar foto de perfil
-                <input type="file" accept="image/*" hidden onchange="window.handleImageUpload(event)" />
-              </label>
+          <div class="siap-section-banner">
+            <div class="siap-profile-header">
+              <div class="siap-avatar-wrap">
+                <div id="profile-avatar" class="siap-avatar siap-avatar-lg">ES</div>
+                <label class="siap-avatar-badge" title="Cambiar foto de perfil">
+                  <i class="fa-solid fa-camera"></i>
+                  <input type="file" accept="image/*" hidden onchange="window.handleImageUpload(event)" />
+                </label>
+              </div>
+              <div class="siap-profile-identity">
+                <span class="siap-profile-pill"><i class="fa-solid fa-shield-heart"></i> Cuenta estudiantil SIAP</span>
+                <h2 id="profile-display-name">Estudiante</h2>
+                <p>Espacio confidencial de seguimiento y bienestar emocional.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="siap-profile-grid">
+            <div class="siap-panel siap-profile-card">
+              <h3>Datos del estudiante</h3>
+              <div class="siap-profile-fields">
+                <label for="profile-name">Nombre del estudiante</label>
+                <input id="profile-name" type="text" readonly />
+                <div class="siap-profile-actions">
+                  <label class="siap-upload-btn">
+                    <i class="fa-solid fa-image"></i> Cambiar foto de perfil
+                    <input type="file" accept="image/*" hidden onchange="window.handleImageUpload(event)" />
+                  </label>
+                  <button type="button" class="siap-btn-secondary" onclick="window.clearProfileAvatar()">
+                    Quitar foto
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="siap-panel siap-profile-card">
+              <h3>Resumen de actividad</h3>
+              <div class="siap-profile-stats">
+                <div class="siap-stat-box">
+                  <span class="siap-stat-label">Citas solicitadas</span>
+                  <strong id="profile-citas-count" class="siap-stat-value">0</strong>
+                </div>
+                <div class="siap-stat-box">
+                  <span class="siap-stat-label">Confirmadas</span>
+                  <strong id="profile-citas-confirmadas" class="siap-stat-value">0</strong>
+                </div>
+              </div>
+              <div class="siap-profile-note">
+                <i class="fa-solid fa-lock"></i>
+                <span>Tu foto y sesión se guardan de forma local en este equipo; tus citas y cuestionarios se sincronizan con Psicología.</span>
+              </div>
+              <div class="siap-profile-shortcuts">
+                <button type="button" class="siap-cta cta-violet" onclick="window.switchTab('cuestionario')">Ir al cuestionario</button>
+                <button type="button" class="siap-cta cta-mint" onclick="window.switchTab('citas')">Ver mis citas</button>
+              </div>
             </div>
           </div>
         </section>
@@ -231,7 +348,7 @@
   </div>
 
   <style is:global>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -241,13 +358,7 @@
       overflow-x: hidden;
     }
 
-    .siap-shell {
-      min-height: 100vh;
-      padding: 1.25rem;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-    }
+    .siap-shell { min-height: 100vh; padding: 1.25rem; display: flex; align-items: stretch; justify-content: center; }
 
     .siap-frame {
       width: 100%;
@@ -272,15 +383,7 @@
       overflow: hidden;
     }
 
-    .siap-brand {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-      padding: 0 0.35rem;
-    }
+    .siap-brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; padding: 0 0.35rem; }
 
     .siap-brand-heart {
       width: 44px;
@@ -298,13 +401,7 @@
     .siap-brand-title { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.02em; }
     .siap-brand-sub { font-size: 0.76rem; color: #94a3b8; }
 
-    .siap-nav {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+    .siap-nav { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0.45rem; }
 
     .nav-btn {
       width: 100%;
@@ -347,31 +444,12 @@
     }
     .siap-logout:hover { color: #f8fafc; }
 
-    .siap-sidebar-waves {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 190px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
+    .siap-sidebar-waves { position: absolute; left: 0; bottom: 0; width: 100%; height: 190px; pointer-events: none; z-index: 1; }
     .wave-a { animation: waveShiftA 8s ease-in-out infinite; }
     .wave-b { animation: waveShiftB 10s ease-in-out infinite; }
 
-    .siap-main {
-      flex: 1;
-      min-width: 0;
-      padding: 2rem;
-      position: relative;
-    }
-
-    .app-section {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
+    .siap-main { flex: 1; min-width: 0; padding: 2rem; position: relative; }
+    .app-section { display: flex; flex-direction: column; gap: 1.5rem; }
 
     .siap-hero {
       position: relative;
@@ -408,16 +486,7 @@
     }
     .siap-hero-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-    .siap-hero-svg {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: min(44%, 380px);
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
+    .siap-hero-svg { position: absolute; right: 0; bottom: 0; width: min(44%, 380px); height: 100%; pointer-events: none; z-index: 1; }
     .hero-wave-1 { animation: waveShiftA 9s ease-in-out infinite; }
     .hero-wave-2 { animation: waveShiftB 11s ease-in-out infinite; }
     .head-breath { animation: headBreath 4.6s ease-in-out infinite; }
@@ -425,11 +494,7 @@
     .float-heart-1 { animation: heartFloat 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .float-heart-2 { animation: heartFloat 4.4s ease-in-out -1.5s infinite; transform-box: fill-box; transform-origin: center; }
 
-    .siap-cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.4rem;
-    }
+    .siap-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
 
     .siap-card {
       background: rgba(255, 255, 255, 0.94);
@@ -457,7 +522,6 @@
 
     .siap-card h2 { margin: 0 0 0.4rem; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
     .siap-card p { margin: 0 0 1.45rem; color: #64748b; font-size: 0.92rem; }
-
     .siap-card-footer { display: flex; align-items: center; gap: 0.65rem; }
 
     .siap-cta {
@@ -481,50 +545,215 @@
     .cta-mint { background: linear-gradient(90deg, #059669 0%, #10b981 100%); box-shadow: 0 8px 18px rgba(16, 185, 129, 0.26); }
     .cta-blue { background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%); box-shadow: 0 8px 18px rgba(59, 130, 246, 0.26); }
 
-    .siap-cta-mini {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      border: 0;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.18s ease;
-    }
+    .siap-cta-mini { width: 42px; height: 42px; border-radius: 999px; border: 0; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; transition: transform 0.18s ease; }
     .siap-cta-mini:hover { transform: translateX(2px); }
     .mini-violet { background: #ede9fe; color: #6d28d9; }
     .mini-mint { background: #d1fae5; color: #059669; }
     .mini-blue { background: #dbeafe; color: #2563eb; }
 
-    .siap-panel {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 1.4rem;
-      padding: 1.6rem;
-      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08);
-    }
+    .siap-panel { background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 1.4rem; padding: 1.6rem; box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08); }
 
-    .siap-quiz-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: #475569; font-weight: 700; font-size: 0.9rem; }
-    .siap-progress-track { flex: 1; height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .siap-section-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.55rem 1.85rem;
+      border-radius: 1.5rem;
+      background: linear-gradient(120deg, #f5f6ff 0%, #e7e8ff 55%, #ddd6fe 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 34px rgba(79, 70, 229, 0.1);
+    }
+    .siap-section-banner h2 { margin: 0.45rem 0 0.25rem; font-size: 1.55rem; font-weight: 800; color: #0f172a; }
+    .siap-section-banner p { margin: 0; color: #475569; font-size: 0.94rem; max-width: 660px; }
+
+    .siap-btn-secondary {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .siap-btn-secondary:hover { background: #f8fafc; transform: translateY(-1px); }
+
+    /* Cuestionario mejorado */
+    .siap-quiz-card { padding: 1.85rem; }
+    .siap-quiz-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.15rem; }
+    .siap-progress-track { flex: 1; height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
     #q-progress { height: 100%; width: 10%; background: linear-gradient(90deg, #5b21b6, #6366f1); transition: width 0.3s ease; }
-    .siap-quiz-options { display: flex; flex-direction: column; gap: 0.65rem; margin: 1.1rem 0 1.4rem; }
+    .siap-quiz-question { margin: 0 0 1rem; font-size: 1.28rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .siap-quiz-options { display: flex; flex-direction: column; gap: 0.7rem; margin: 1.1rem 0 1.5rem; }
     .siap-quiz-actions { display: flex; justify-content: space-between; gap: 0.8rem; }
-    .siap-btn-secondary { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 0.7rem 1.1rem; border-radius: 999px; font-weight: 600; cursor: pointer; }
+
+    /* Citas mejoradas */
+    .siap-citas-kpis { display: flex; gap: 0.75rem; }
+    .siap-kpi-chip {
+      min-width: 86px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 1.1rem;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.07);
+    }
+    .siap-kpi-chip strong { font-size: 1.35rem; font-weight: 800; color: #4f46e5; line-height: 1.1; }
+    .siap-kpi-chip span { font-size: 0.75rem; font-weight: 700; color: #64748b; }
 
     .siap-citas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; }
+    .siap-citas-panel { display: flex; flex-direction: column; }
+    .siap-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.35rem; }
+    .siap-panel-head h3 { margin: 0; font-size: 1.18rem; font-weight: 800; color: #0f172a; }
+    .siap-panel-head p { margin: 0.2rem 0 0; font-size: 0.84rem; color: #64748b; }
+
+    .siap-badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .siap-empty-state {
+      padding: 1.6rem 1.2rem;
+      border-radius: 1.1rem;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      text-align: center;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .siap-empty-state i { font-size: 1.4rem; color: #818cf8; }
+
+    .siap-slot-card, .siap-cita-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.15rem;
+      border-radius: 1.1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .siap-slot-card:hover, .siap-cita-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(79, 70, 229, 0.1); }
+
+    .siap-cita-status { padding: 0.32rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .is-confirmada { background: #d1fae5; color: #065f46; }
+    .is-espera { background: #fef3c7; color: #92400e; }
+
     .siap-stack { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.9rem; }
 
-    .siap-chat-panel { display: flex; flex-direction: column; gap: 1rem; min-height: 460px; }
-    .siap-chat-box { flex: 1; display: flex; flex-direction: column; gap: 0.7rem; max-height: 360px; overflow-y: auto; padding: 0.5rem; }
-    .siap-chat-bar { display: flex; gap: 0.7rem; }
-    #chat-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 999px; padding: 0.75rem 1.1rem; outline: none; }
+    /* Chat mejorado */
+    .siap-chat-panel { display: flex; flex-direction: column; gap: 1rem; min-height: 490px; }
+    .siap-chat-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .siap-chat-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: #475569; }
+    .siap-status-dot { width: 9px; height: 9px; border-radius: 999px; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+    .siap-chat-prompts { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .siap-prompt-chip {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .siap-prompt-chip:hover { background: #e0e7ff; transform: translateY(-1px); }
 
-    .siap-profile-panel { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .siap-chat-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 300px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 0.9rem;
+      border-radius: 1.1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .siap-chat-welcome {
+      margin: auto;
+      text-align: center;
+      max-width: 420px;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .siap-chat-welcome i { font-size: 1.65rem; color: #6366f1; }
+    .siap-chat-bar { display: flex; gap: 0.7rem; align-items: center; }
+    #chat-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 999px; padding: 0.78rem 1.15rem; outline: none; font-size: 0.94rem; }
+    #chat-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14); }
+    .siap-chat-bar .siap-cta { flex: 0 0 auto; padding: 0.78rem 1.3rem; }
+
+    /* Perfil mejorado */
+    .siap-profile-header { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .siap-avatar-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
     .siap-avatar { width: 84px; height: 84px; border-radius: 999px; overflow: hidden; display: grid; place-items: center; background: #e0e7ff; color: #4338ca; font-weight: 800; font-size: 1.5rem; }
+    .siap-avatar-lg { width: 96px; height: 96px; font-size: 1.85rem; border: 3px solid #ffffff; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22); }
+    .siap-avatar-badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5b21b6, #6366f1);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+      transition: transform 0.18s ease;
+    }
+    .siap-avatar-badge:hover { transform: scale(1.08); }
+    .siap-profile-pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #4f46e5; font-size: 0.78rem; font-weight: 700; }
+    .siap-profile-identity h2 { margin: 0.45rem 0 0.25rem; font-size: 1.6rem; font-weight: 800; color: #0f172a; }
+    .siap-profile-identity p { margin: 0; color: #475569; font-size: 0.94rem; }
+    .siap-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+    .siap-profile-card h3 { margin: 0 0 1rem; font-size: 1.1rem; font-weight: 800; color: #0f172a; }
     .siap-profile-fields { display: flex; flex-direction: column; gap: 0.65rem; min-width: 240px; }
     #profile-name { border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.65rem 0.9rem; background: #f8fafc; }
-    .siap-upload-btn { display: inline-flex; width: fit-content; padding: 0.65rem 1rem; border-radius: 999px; background: #eef2ff; color: #4f46e5; font-weight: 700; cursor: pointer; }
+    .siap-profile-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.35rem; }
+    .siap-upload-btn { display: inline-flex; align-items: center; gap: 0.45rem; width: fit-content; padding: 0.65rem 1rem; border-radius: 999px; background: #eef2ff; color: #4f46e5; font-weight: 700; cursor: pointer; }
+    .siap-profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    .siap-stat-box { padding: 0.95rem 1rem; border-radius: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 0.25rem; }
+    .siap-stat-label { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+    .siap-stat-value { font-size: 1.45rem; color: #4f46e5; font-weight: 800; }
+    .siap-profile-note { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.85rem 1rem; border-radius: 1rem; background: #eef2ff; color: #3730a3; font-size: 0.85rem; line-height: 1.45; margin-bottom: 1rem; }
+    .siap-profile-shortcuts { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
     #siap-toast-container { position: fixed; top: 1.25rem; right: 1.25rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
     .siap-toast { background: #0f172a; color: #fff; padding: 0.8rem 1.1rem; border-radius: 0.85rem; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25); font-size: 0.9rem; }
@@ -542,6 +771,7 @@
     @media (max-width: 980px) {
       .siap-cards { grid-template-columns: 1fr; }
       .siap-citas-grid { grid-template-columns: 1fr; }
+      .siap-profile-grid { grid-template-columns: 1fr; }
       .siap-hero-svg { display: none; }
     }
     @media (max-width: 768px) {
@@ -581,6 +811,14 @@
       }
     }
 
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     window.showToast = function(message, type = 'info') {
       const container = document.getElementById('siap-toast-container');
       if (!container) return;
@@ -599,6 +837,9 @@
     const studentName = decryptClientData(sessionStorage.getItem('student_user')) || 'Estudiante';
     const greetingEl = document.getElementById('user-greeting');
     if (greetingEl) greetingEl.textContent = `Hola, ${studentName} 👋`;
+
+    const profileDisplayEl = document.getElementById('profile-display-name');
+    if (profileDisplayEl) profileDisplayEl.textContent = studentName;
 
     const profileInput = document.getElementById('profile-name');
     if (profileInput) profileInput.value = studentName;
@@ -623,6 +864,15 @@
       reader.readAsDataURL(file);
     };
 
+    window.clearProfileAvatar = function() {
+      localStorage.removeItem('student_avatar');
+      if (avatarEl) {
+        avatarEl.innerHTML = '';
+        avatarEl.textContent = studentName.substring(0, 2).toUpperCase();
+      }
+      window.showToast('Foto de perfil eliminada.', 'info');
+    };
+
     window.switchTab = function(tabId) {
       document.querySelectorAll('.app-section').forEach((sec) => { sec.style.display = 'none'; });
       document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.remove('is-active'));
@@ -630,7 +880,7 @@
 
       const target = document.getElementById(`section-${tabId}`);
       if (target) {
-        target.style.display = tabId === 'citas' ? 'grid' : 'flex';
+        target.style.display = 'flex';
         target.style.animation = 'none';
         void target.offsetWidth;
         target.style.animation = 'siapFadeSlideUp 0.25s ease-out';
@@ -673,7 +923,7 @@
       cur.options.forEach((opt) => {
         const checked = userResponses[currentIndex] === opt;
         const lbl = document.createElement('label');
-        lbl.style.cssText = `display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border-radius:.85rem;border:1px solid ${checked ? '#818cf8' : '#e2e8f0'};background:${checked ? '#eef2ff' : '#fff'};cursor:pointer;`;
+        lbl.style.cssText = `display:flex;align-items:center;gap:.75rem;padding:.82rem 1rem;border-radius:.95rem;border:1px solid ${checked ? '#6366f1' : '#e2e8f0'};background:${checked ? '#eef2ff' : '#fff'};color:#0f172a;font-weight:${checked ? '700' : '500'};cursor:pointer;transition:border-color .18s ease,background .18s ease;`;
         lbl.innerHTML = `<input type="radio" name="q_opt" ${checked ? 'checked' : ''} style="accent-color:#4f46e5;" /><span>${opt}</span>`;
         lbl.querySelector('input')?.addEventListener('change', () => {
           userResponses[currentIndex] = opt;
@@ -693,7 +943,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             estudiante: studentName,
-            motivo: risk >= 4 ? `⚠️ Riesgo (${risk}/10 C/D) - ${studentName}` : `✅ Estable (${risk}/10 C/D) - ${studentName}`,
+            motivo: risk >= 4 ? `Cuestionario de bienestar | Riesgo (${risk}/10 C/D) | ${studentName}` : `Cuestionario de bienestar | Estable (${risk}/10 C/D) | ${studentName}`,
             fecha: new Date().toLocaleDateString()
           })
         });
@@ -706,11 +956,38 @@
 
     loadQuizQuestion();
 
+    function renderChatWelcome() {
+      const box = document.getElementById('chat-box');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="siap-chat-welcome">
+          <i class="fa-solid fa-comments"></i>
+          <strong style="color:#0f172a;font-size:1rem;">¿Cómo ha estado tu día?</strong>
+          <span style="font-size:0.86rem;">Escribe un mensaje o elige una sugerencia arriba para iniciar la conversación.</span>
+        </div>`;
+    }
+
+    window.clearChatBox = function() {
+      renderChatWelcome();
+      window.showToast('Chat limpiado.', 'info');
+    };
+
+    window.useQuickPrompt = function(promptText) {
+      const input = document.getElementById('chat-input');
+      if (!input) return;
+      input.value = promptText;
+      input.focus();
+    };
+
+    renderChatWelcome();
+
     window.sendChatMessage = async function() {
       const input = document.getElementById('chat-input');
       const box = document.getElementById('chat-box');
       if (!input || !box || !input.value.trim()) return;
       const text = input.value.trim();
+
+      box.querySelector('.siap-chat-welcome')?.remove();
 
       const u = document.createElement('div');
       u.style.cssText = 'background:linear-gradient(90deg,#5b21b6,#6366f1);color:#fff;padding:.8rem 1rem;border-radius:1rem;max-width:80%;align-self:flex-end;font-size:0.9rem;animation:siapFadeSlideUp 0.22s ease-out;';
@@ -720,7 +997,7 @@
       box.scrollTop = box.scrollHeight;
 
       const typingMsg = document.createElement('div');
-      typingMsg.style.cssText = 'background:#f1f5f9;padding:.75rem 1rem;border-radius:1rem;width:fit-content;font-size:0.85rem;color:#475569;font-style:italic;';
+      typingMsg.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;padding:.75rem 1rem;border-radius:1rem;width:fit-content;font-size:0.85rem;color:#475569;font-style:italic;';
       typingMsg.textContent = 'Escribiendo...';
       box.appendChild(typingMsg);
       box.scrollTop = box.scrollHeight;
@@ -738,11 +1015,10 @@
         replyWrapper.style.cssText = 'display:flex;flex-direction:column;gap:0.5rem;max-width:80%;width:fit-content;animation:siapFadeSlideUp 0.24s ease-out;';
 
         const r = document.createElement('div');
-        r.style.cssText = 'background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;padding:.85rem 1rem;border-radius:1rem;width:fit-content;font-size:0.9rem;line-height:1.45;';
+        r.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;color:#0f172a;padding:.85rem 1rem;border-radius:1rem;width:fit-content;font-size:0.9rem;line-height:1.45;';
         r.textContent = data.respuesta;
         replyWrapper.appendChild(r);
 
-        // Si el backend detectó palabras clave (alerta_riesgo: true), mostrar los dos botones
         if (data.alerta_riesgo) {
           const opcionesDiv = document.createElement('div');
           opcionesDiv.style.cssText = 'display:flex;flex-wrap:wrap;gap:0.5rem;background:#fef2f2;border:1px solid #fecaca;padding:0.65rem;border-radius:0.85rem;';
@@ -787,9 +1063,12 @@
         }
       });
     }
+
     async function fetchStudentData() {
       const slotsEl = document.getElementById('student-slots-list');
       const mineEl = document.getElementById('my-appointments');
+      const kpiLibres = document.getElementById('citas-kpi-libres');
+      const kpiMias = document.getElementById('citas-kpi-mias');
       try {
         const [rH, rC] = await Promise.all([fetch(`${API_URL}/horarios/`), fetch(`${API_URL}/citas/`)]);
         const slots = await rH.json();
@@ -797,40 +1076,87 @@
         const occupied = new Set(bookings.map((b) => `${b.fecha}|${b.hora}`));
         const free = slots.filter((s) => !occupied.has(`${s.fecha}|${s.hora}`));
 
+        if (kpiLibres) kpiLibres.textContent = String(free.length);
+
         if (slotsEl) {
-          slotsEl.innerHTML = free.length ? '' : '<p style="color:#64748b;">Sin horarios libres.</p>';
-          free.forEach((s) => {
-            const row = document.createElement('div');
-            row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border:1px solid #e2e8f0;border-radius:.9rem;background:#fff;';
-            row.innerHTML = `<div><strong>${s.fecha}</strong> · ${s.hora} <div style="font-size:.8rem;color:#64748b;">${s.modalidad}</div></div>`;
-            const btn = document.createElement('button');
-            btn.textContent = 'Solicitar Cita';
-            btn.className = 'siap-cta cta-mint';
-            btn.style.flex = '0 0 auto';
-            btn.onclick = async () => {
-              btn.disabled = true;
-              await fetch(`${API_URL}/citas/`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ estudiante: studentName, fecha: s.fecha, hora: s.hora, modalidad: s.modalidad, estado: 'En espera' })
-              });
-              window.showToast('¡Cita solicitada!', 'success');
-              fetchStudentData();
-            };
-            row.appendChild(btn);
-            slotsEl.appendChild(row);
-          });
+          if (!free.length) {
+            slotsEl.innerHTML = `
+              <div class="siap-empty-state">
+                <i class="fa-regular fa-calendar-xmark"></i>
+                <strong style="color:#334155;">Sin horarios libres por ahora</strong>
+                <span style="font-size:0.84rem;">Cuando Psicología publique nuevos turnos aparecerán aquí.</span>
+              </div>`;
+          } else {
+            slotsEl.innerHTML = '';
+            free.forEach((s) => {
+              const row = document.createElement('div');
+              row.className = 'siap-slot-card';
+              row.innerHTML = `
+                <div>
+                  <div style="font-weight:800;color:#0f172a;">${escapeHtml(s.fecha)} · ${escapeHtml(s.hora)}</div>
+                  <div style="font-size:0.82rem;color:#64748b;margin-top:0.2rem;">
+                    <i class="fa-solid fa-location-dot" style="color:#6366f1;"></i> ${escapeHtml(s.modalidad || 'Presencial')}
+                  </div>
+                </div>`;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = 'Solicitar cita';
+              btn.className = 'siap-cta cta-mint';
+              btn.style.flex = '0 0 auto';
+              btn.onclick = async () => {
+                btn.disabled = true;
+                await fetch(`${API_URL}/citas/`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ estudiante: studentName, fecha: s.fecha, hora: s.hora, modalidad: s.modalidad, estado: 'En espera' })
+                });
+                window.showToast('¡Cita solicitada!', 'success');
+                fetchStudentData();
+              };
+              row.appendChild(btn);
+              slotsEl.appendChild(row);
+            });
+          }
         }
 
         if (mineEl) {
           const mine = bookings.filter((b) => b.estudiante === studentName);
-          mineEl.innerHTML = mine.length ? '' : '<p style="color:#64748b;">Aún no tienes citas.</p>';
-          mine.forEach((b) => {
-            const item = document.createElement('div');
-            item.style.cssText = 'padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:.9rem;background:#fff;';
-            item.innerHTML = `<strong>${b.fecha} · ${b.hora}</strong><div style="font-size:.82rem;color:#64748b;">${b.modalidad} · ${b.estado || 'En espera'}</div>`;
-            mineEl.appendChild(item);
-          });
+          if (kpiMias) kpiMias.textContent = String(mine.length);
+
+          const citasCountEl = document.getElementById('profile-citas-count');
+          const citasConfEl = document.getElementById('profile-citas-confirmadas');
+          if (citasCountEl) citasCountEl.textContent = String(mine.length);
+          if (citasConfEl) citasConfEl.textContent = String(mine.filter((b) => b.estado === 'Confirmada').length);
+
+          if (!mine.length) {
+            mineEl.innerHTML = `
+              <div class="siap-empty-state">
+                <i class="fa-regular fa-calendar-plus"></i>
+                <strong style="color:#334155;">Aún no tienes citas</strong>
+                <span style="font-size:0.84rem;">Elige un horario disponible a la izquierda para agendar.</span>
+              </div>`;
+          } else {
+            mineEl.innerHTML = '';
+            mine.forEach((b) => {
+              const isConfirmed = b.estado === 'Confirmada';
+              const item = document.createElement('div');
+              item.className = 'siap-cita-card';
+              item.innerHTML = `
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:800;color:#0f172a;">${escapeHtml(b.fecha)} · ${escapeHtml(b.hora)}</div>
+                  <div style="font-size:0.82rem;color:#64748b;margin-top:0.2rem;">${escapeHtml(b.modalidad || 'Presencial')}</div>
+                  ${b.nota_psicologa
+                    ? `<div style="margin-top:0.45rem;padding:0.45rem 0.65rem;background:#eef2ff;border-left:3px solid #4f46e5;border-radius:0.45rem;font-size:0.82rem;color:#1e293b;">
+                         <strong>Nota de Psicología:</strong> ${escapeHtml(b.nota_psicologa)}
+                       </div>`
+                    : ''}
+                </div>
+                <span class="siap-cita-status ${isConfirmed ? 'is-confirmada' : 'is-espera'}" style="flex-shrink:0;">
+                  ${escapeHtml(b.estado || 'En espera')}
+                </span>`;
+              mineEl.appendChild(item);
+            });
+          }
         }
       } catch {}
     }

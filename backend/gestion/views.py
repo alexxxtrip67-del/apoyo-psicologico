@@ -5,9 +5,10 @@ from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from google import genai
-from .models import Horario, Cita, Alerta
-from .serializers import HorarioSerializer, CitaSerializer, AlertaSerializer
+from .models import Horario, Cita, Alerta, DocumentoSeguimiento
+from .serializers import HorarioSerializer, CitaSerializer, AlertaSerializer, DocumentoSeguimientoSerializer
 from .validators import validar_cedula_ecuatoriana, tiene_patron_no_permitido
+from rest_framework.parsers import FormParser, MultiPartParser
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -44,6 +45,9 @@ class AlertaViewSet(viewsets.ModelViewSet):
     queryset = Alerta.objects.all()
     serializer_class = AlertaSerializer
 
+class DocumentoSeguimientoViewSet(viewsets.ModelViewSet):
+    queryset = DocumentoSeguimiento.objects.all()
+    serializer_class = DocumentoSeguimientoSerializer
 
 @api_view(['POST'])
 def chat_psicologico(request):

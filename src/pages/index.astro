@@ -8,6 +8,223 @@
     <title>SIAP - Iniciar sesión</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        min-height: 100vh;
+        color: #0f172a;
+        background:
+          radial-gradient(circle at 14% 18%, rgba(99, 102, 241, 0.22), transparent 42%),
+          radial-gradient(circle at 86% 82%, rgba(139, 92, 246, 0.2), transparent 45%),
+          linear-gradient(135deg, #eef0ff 0%, #e5e8ff 55%, #dfe3ff 100%);
+        overflow-x: hidden;
+      }
+
+      .auth-shell {
+        position: relative;
+        min-height: 100vh;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .auth-orb {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(65px);
+        pointer-events: none;
+        z-index: 0;
+        animation: orbFloat 9s ease-in-out infinite;
+      }
+      .auth-orb-a { width: 300px; height: 300px; top: -70px; left: -60px; background: rgba(79, 70, 229, 0.26); }
+      .auth-orb-b { width: 340px; height: 340px; bottom: -90px; right: -70px; background: rgba(124, 58, 237, 0.22); animation-delay: -4s; }
+
+      .auth-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1020px;
+        min-height: 590px;
+        display: grid;
+        grid-template-columns: 1fr 1.04fr;
+        border-radius: 1.8rem;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 28px 70px rgba(30, 27, 75, 0.18);
+        animation: cardEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .auth-brand {
+        position: relative;
+        padding: 2.75rem 2.4rem;
+        background: linear-gradient(165deg, #090d22 0%, #141942 54%, #281f63 100%);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .auth-brand-content { position: relative; z-index: 2; }
+
+      .auth-logo-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-bottom: 2.5rem;
+      }
+      .auth-logo-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 0.95rem;
+        display: grid;
+        place-items: center;
+        font-size: 1.2rem;
+        color: #f5d0fe;
+        background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+        box-shadow: 0 0 24px rgba(124, 93, 250, 0.65);
+        animation: pulseGlow 2.8s ease-in-out infinite;
+      }
+      .auth-brand h1 {
+        margin: 0 0 0.85rem 0;
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        line-height: 1.1;
+        font-weight: 850;
+      }
+      .auth-brand p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.96rem;
+        line-height: 1.58;
+        max-width: 34ch;
+      }
+      .auth-emblem {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      .auth-emblem-ring {
+        width: 102px;
+        height: 102px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.34), rgba(79, 70, 229, 0.12));
+        border: 1px solid rgba(196, 181, 253, 0.35);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 32px rgba(99, 102, 241, 0.28);
+      }
+      .auth-waves {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 170px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .auth-form-panel {
+        padding: 2.6rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+      }
+      .auth-title { margin: 0 0 0.25rem 0; font-size: 1.65rem; font-weight: 850; color: #0f172a; }
+      .auth-subtitle { margin: 0 0 1.65rem 0; font-size: 0.92rem; color: #64748b; }
+
+      .role-switch {
+        display: flex;
+        background: #eef2ff;
+        border: 1px solid #e0e7ff;
+        padding: 0.35rem;
+        border-radius: 0.85rem;
+        margin-bottom: 1.5rem;
+        gap: 0.25rem;
+      }
+      .role-btn {
+        flex: 1;
+        padding: 0.62rem;
+        border: none;
+        border-radius: 0.6rem;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        background: transparent;
+        color: #64748b;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .role-btn.is-active {
+        background: linear-gradient(90deg, #4f46e5 0%, #6d5dfa 100%);
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+      }
+
+      .auth-fields { display: flex; flex-direction: column; gap: 1.2rem; }
+      .auth-label { font-size: 0.85rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.42rem; }
+      .auth-input-wrap { position: relative; display: flex; align-items: center; }
+      .auth-input-icon { position: absolute; left: 1rem; color: #94a3b8; font-size: 0.9rem; pointer-events: none; transition: color 0.2s ease; }
+
+      .auth-input {
+        width: 100%;
+        padding: 0.78rem 2.55rem 0.78rem 2.55rem;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 0.85rem;
+        outline: none;
+        font-size: 0.95rem;
+        background: #f8fafc;
+        color: #0f172a;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+      .auth-input:focus {
+        background: #ffffff;
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+      }
+      .auth-input.is-invalid {
+        border-color: #dc2626;
+        background: #fef2f2;
+      }
+      .auth-input-wrap:focus-within .auth-input-icon { color: #4f46e5; }
+
+      .auth-eye-btn {
+        position: absolute;
+        right: 0.75rem;
+        background: none;
+        border: none;
+        color: #64748b;
+        cursor: pointer;
+        padding: 0.3rem;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .auth-eye-btn:hover { background: #eef2ff; color: #4f46e5; }
+
+      .auth-submit {
+        background: linear-gradient(90deg, #4f46e5 0%, #6d5dfa 100%);
+        color: #ffffff;
+        border: none;
+        padding: 0.9rem;
+        border-radius: 0.85rem;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 0.45rem;
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32);
+        transition: transform 0.18s ease, filter 0.18s ease;
+      }
+      .auth-submit:hover { transform: translateY(-2px); filter: brightness(1.05); }
+      .auth-submit:active { transform: translateY(0); }
+
       #siap-toast-container {
         position: fixed;
         top: 1.25rem;
@@ -33,108 +250,158 @@
       .siap-toast-error { background: #dc2626; }
       .siap-toast-success { background: #16a34a; }
       .siap-toast-info { background: #4f46e5; }
-      @keyframes toastIn {
-        from { opacity: 0; transform: translateY(-8px); }
-        to { opacity: 1; transform: translateY(0); }
+
+      @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes cardEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes orbFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -14px); } }
+      @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 22px rgba(124, 93, 250, 0.55); } 50% { box-shadow: 0 0 34px rgba(167, 139, 250, 0.85); } }
+
+      @media (max-width: 880px) {
+        .auth-shell { padding: 0.85rem; }
+        .auth-card { grid-template-columns: 1fr; border-radius: 1.35rem; }
+        .auth-brand { padding: 2rem 1.6rem; }
+        .auth-logo-row { margin-bottom: 1.4rem; }
+        .auth-emblem { display: none; }
+        .auth-form-panel { padding: 2rem 1.5rem; }
       }
     </style>
   </head>
-  <body style="margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; display: flex; align-items: center; justify-content: center; height: 100vh;">
-
+  <body>
+    <div class="auth-orb auth-orb-a" aria-hidden="true"></div>
+    <div class="auth-orb auth-orb-b" aria-hidden="true"></div>
     <div id="siap-toast-container" aria-live="polite"></div>
 
-    <div style="background: white; width: 900px; border-radius: 1.5rem; display: flex; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e2e8f0;">
-      
-      <div style="flex: 1; background: #f8fafc; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid #e2e8f0;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;">
-            <div style="width: 40px; height: 40px; background: #4f46e5; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
-              <i class="fa-solid fa-shield-heart" style="color: white; font-size: 1.25rem;"></i>
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <div class="auth-brand-content">
+            <div class="auth-logo-row">
+              <div class="auth-logo-badge">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 800; margin: 0; color: #ffffff;">SIAP</h3>
+                <p style="font-size: 0.74rem; color: #a5b4fc; margin: 0;">Apoyo Psicológico</p>
+              </div>
             </div>
+
+            <h1>Hablar también es cuidarte</h1>
+            <p>
+              Aquí puedes encontrar apoyo, resolver tus dudas y recibir orientación de forma segura y confidencial en SIAP.
+            </p>
+          </div>
+
+          <div class="auth-emblem" aria-hidden="true">
+            <div class="auth-emblem-ring">
+              <i class="fa-solid fa-hands-holding-circle" style="font-size: 2.8rem; color: #c4b5fd;"></i>
+            </div>
+          </div>
+
+          <svg class="auth-waves" viewBox="0 0 420 170" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-20,95 C100,45 240,140 440,78 L440,190 L-20,190 Z" fill="#4f46e5" opacity="0.35" />
+            <path d="M-20,125 C140,85 280,165 440,112 L440,190 L-20,190 Z" fill="#8b5cf6" opacity="0.42" />
+          </svg>
+        </div>
+
+        <div class="auth-form-panel">
+          <h2 class="auth-title">Iniciar sesión</h2>
+          <p class="auth-subtitle">Accede a tu cuenta para continuar</p>
+
+          <!-- Selector de 3 roles -->
+          <div class="role-switch">
+            <button type="button" onclick="window.setRole('estudiante')" id="btn-estudiante" class="role-btn is-active">Estudiante</button>
+            <button type="button" onclick="window.setRole('psicologa')" id="btn-psicologa" class="role-btn">Psicóloga</button>
+            <button type="button" onclick="window.setRole('licenciado')" id="btn-licenciado" class="role-btn">Licenciado</button>
+          </div>
+
+          <div class="auth-fields">
             <div>
-              <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: #0f172a;">SIAP</h3>
-              <p style="font-size: 0.7rem; color: #64748b; margin: 0;">Apoyo Psicológico</p>
+              <label class="auth-label" id="label-user">Usuario o correo</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-user auth-input-icon"></i>
+                <input type="text" id="login-user" placeholder="Ingresa tu usuario" class="auth-input" />
+              </div>
             </div>
-          </div>
 
-          <h1 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; line-height: 1.2; margin-bottom: 1rem;">
-            Hablar también es cuidarte
-          </h1>
-          <p style="color: #64748b; font-size: 0.95rem; line-height: 1.5;">
-            Aquí puedes encontrar apoyo, resolver tus dudas y recibir orientación de forma segura y confidencial en SIAP.
-          </p>
-        </div>
+            <div id="role-code-box" style="display: none;">
+              <label class="auth-label" id="label-role-code">Código único de acceso</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-key auth-input-icon"></i>
+                <input type="password" id="login-role-code" placeholder="Ingresa tu código único" class="auth-input" />
+                <button type="button" onclick="window.toggleSecretVisibility('login-role-code', 'eye-role-code')" title="Mostrar u ocultar código" class="auth-eye-btn">
+                  <i id="eye-role-code" class="fa-solid fa-eye" style="font-size: 0.95rem;"></i>
+                </button>
+              </div>
+            </div>
 
-        <div style="display: flex; justify-content: center; opacity: 0.8; margin-top: 2rem;">
-          <div style="width: 100px; height: 100px; background: #e0e7ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-            <i class="fa-solid fa-hands-holding-circle" style="font-size: 3rem; color: #4f46e5;"></i>
+            <div id="password-box">
+              <label id="label-password" class="auth-label">Contraseña (Número de cédula)</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-id-card auth-input-icon" id="icon-password"></i>
+                <input
+                  type="password"
+                  id="login-pass"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="Ingresa tu número de cédula (10 dígitos)"
+                  class="auth-input"
+                />
+                <button type="button" onclick="window.toggleSecretVisibility('login-pass', 'eye-login-pass')" title="Mostrar u ocultar contraseña" class="auth-eye-btn">
+                  <i id="eye-login-pass" class="fa-solid fa-eye" style="font-size: 0.95rem;"></i>
+                </button>
+              </div>
+              <p id="cedula-error-msg" style="display: none; color: #dc2626; font-size: 0.78rem; margin: 0.35rem 0 0 0; font-weight: 600;"></p>
+            </div>
+
+            <button type="button" id="btn-login-submit" onclick="window.handleLogin()" class="auth-submit">Entrar</button>
           </div>
         </div>
       </div>
-
-      <div style="flex: 1; padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 0.25rem;">Iniciar sesión</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">Accede a tu cuenta para continuar</p>
-
-        <!-- Selector de 3 roles -->
-        <div style="display: flex; background: #f1f5f9; padding: 0.35rem; border-radius: 0.75rem; margin-bottom: 1.5rem; gap: 0.25rem;">
-          <button type="button" onclick="window.setRole('estudiante')" id="btn-estudiante" style="flex: 1; padding: 0.6rem; border: none; border-radius: 0.5rem; font-weight: 600; font-size: 0.8rem; cursor: pointer; background: #4f46e5; color: white; transition: 0.2s;">Estudiante</button>
-          <button type="button" onclick="window.setRole('psicologa')" id="btn-psicologa" style="flex: 1; padding: 0.6rem; border: none; border-radius: 0.5rem; font-weight: 600; font-size: 0.8rem; cursor: pointer; background: transparent; color: #64748b; transition: 0.2s;">Psicóloga</button>
-          <button type="button" onclick="window.setRole('licenciado')" id="btn-licenciado" style="flex: 1; padding: 0.6rem; border: none; border-radius: 0.5rem; font-weight: 600; font-size: 0.8rem; cursor: pointer; background: transparent; color: #64748b; transition: 0.2s;">Licenciado</button>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-          <div>
-            <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;" id="label-user">Usuario o correo</label>
-            <div style="position: relative; display: flex; align-items: center;">
-              <i class="fa-solid fa-user" style="position: absolute; left: 1rem; color: #94a3b8; font-size: 0.9rem;"></i>
-              <input type="text" id="login-user" placeholder="Ingresa tu usuario" style="width: 100%; padding: 0.75rem 0.75rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; font-size: 0.95rem; box-sizing: border-box;" />
-            </div>
-          </div>
-
-          <div id="role-code-box" style="display: none;">
-            <label style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;" id="label-role-code">Código único de acceso</label>
-            <div style="position: relative; display: flex; align-items: center;">
-              <i class="fa-solid fa-key" style="position: absolute; left: 1rem; color: #94a3b8; font-size: 0.9rem;"></i>
-              <input type="password" id="login-role-code" placeholder="Ingresa tu código único" style="width: 100%; padding: 0.75rem 2.5rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; font-size: 0.95rem; box-sizing: border-box;" />
-              <button type="button" onclick="window.toggleSecretVisibility('login-role-code', 'eye-role-code')" title="Mostrar u ocultar código" style="position: absolute; right: 0.85rem; background: none; border: none; color: #64748b; cursor: pointer; padding: 0.25rem; display: flex; align-items: center;">
-                <i id="eye-role-code" class="fa-solid fa-eye" style="font-size: 0.95rem;"></i>
-              </button>
-            </div>
-          </div>
-
-          <div id="password-box">
-            <label id="label-password" style="font-size: 0.85rem; font-weight: 600; color: #334155; display: block; margin-bottom: 0.4rem;">Contraseña (Número de cédula)</label>
-            <div style="position: relative; display: flex; align-items: center;">
-              <i class="fa-solid fa-id-card" id="icon-password" style="position: absolute; left: 1rem; color: #94a3b8; font-size: 0.9rem;"></i>
-              <input
-                type="password"
-                id="login-pass"
-                inputmode="numeric"
-                maxlength="10"
-                placeholder="Ingresa tu número de cédula (10 dígitos)"
-                style="width: 100%; padding: 0.75rem 2.5rem 0.75rem 2.5rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; outline: none; font-size: 0.95rem; box-sizing: border-box;"
-              />
-              <button type="button" onclick="window.toggleSecretVisibility('login-pass', 'eye-login-pass')" title="Mostrar u ocultar contraseña" style="position: absolute; right: 0.85rem; background: none; border: none; color: #64748b; cursor: pointer; padding: 0.25rem; display: flex; align-items: center;">
-                <i id="eye-login-pass" class="fa-solid fa-eye" style="font-size: 0.95rem;"></i>
-              </button>
-            </div>
-            <p id="cedula-error-msg" style="display: none; color: #dc2626; font-size: 0.78rem; margin: 0.35rem 0 0 0; font-weight: 500;"></p>
-          </div>
-
-          <button type="button" id="btn-login-submit" onclick="window.handleLogin()" style="background: #4f46e5; color: white; border: none; padding: 0.85rem; border-radius: 0.75rem; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 0.5rem; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);">Entrar</button>
-        </div>
-
-      </div>
-
     </div>
 
-    <script is:inline>
+<script is:inline>
       const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
       const CODIGO_PSICOLOGA = 'PSICO-2026';
-      const CODIGO_DOCENTE = 'DOC-2026';
 
-      // Arreglo de patrones no permitidos en el campo de usuario
+      const DOCENTES_SIAP = [
+        { codigo: 'KC-2026', nombre: 'Kenet Chungandro' },
+        { codigo: 'BO-2026', nombre: 'Bladimir Ortiz' },
+        { codigo: 'CG-2026', nombre: 'Carlos Guano' },
+        { codigo: 'JO-2026', nombre: 'Jorge Ortega' },
+        { codigo: 'MM-2026', nombre: 'Micaela Maleza' },
+        { codigo: 'DM-2026', nombre: 'Dora Montenegro' },
+        { codigo: 'KV-2026', nombre: 'Kelly Viñamagua' },
+        { codigo: 'KS-2026', nombre: 'Kelly Sam' },
+        { codigo: 'MV-2026', nombre: 'Mishell Vinueza' },
+        { codigo: 'FI-2026', nombre: 'Fernanda Ibañez' },
+        { codigo: 'II-2026', nombre: 'Ivonne Iñiguez' },
+        { codigo: 'EB-2026', nombre: 'Erly Bastidas' },
+      ];
+
+      function normalizarNombreDocente(texto) {
+        return String(texto || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\b(lic\.?|licenciado|licenciada|docente|prof\.?|profesor|ing\.?|msc\.?)\b/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function validarCredencialDocente(nombreInput, codigoInput) {
+        const nombreNorm = normalizarNombreDocente(nombreInput);
+        const codigoNorm = String(codigoInput || '').trim().toUpperCase();
+        if (!nombreNorm || !codigoNorm) return null;
+
+        return (
+          DOCENTES_SIAP.find(
+            (d) =>
+              d.codigo.toUpperCase() === codigoNorm &&
+              normalizarNombreDocente(d.nombre) === nombreNorm
+          ) || null
+        );
+      }
+
       const PATRONES_USUARIO_BLOQUEADOS = [
         /<script/i,
         /javascript:/i,
@@ -142,10 +409,11 @@
         /\s{2,}/
       ];
 
-      // Coeficientes oficiales para validar cédula ecuatoriana
       const COEFICIENTES_CEDULA = [2, 1, 2, 1, 2, 1, 2, 1, 2];
 
       let currentRole = 'estudiante';
+      let isRedirecting = false;
+      let pendingRedirectTimer = null;
       let lastToastMsg = '';
       let lastToastTime = 0;
 
@@ -184,12 +452,7 @@
       };
 
       function detectarPatronUsuario(valor) {
-        for (const patron of PATRONES_USUARIO_BLOQUEADOS) {
-          if (patron.test(valor)) {
-            return true;
-          }
-        }
-        return false;
+        return PATRONES_USUARIO_BLOQUEADOS.some((patron) => patron.test(valor));
       }
 
       function validarCedulaEcuatoriana(cedulaStr) {
@@ -211,11 +474,18 @@
           };
         }
 
+        if (/^(\d)\1{9}$/.test(cedula)) {
+          return {
+            valid: false,
+            inlineText: 'Cédula ecuatoriana inválida: todos los dígitos son iguales.',
+            toastText: 'Esta cédula es inválida.'
+          };
+        }
+
         const digitos = cedula.split('').map(Number);
         const provincia = digitos[0] * 10 + digitos[1];
         const tercerDigito = digitos[2];
 
-        // Provincias válidas en Ecuador: 01 a 24
         if (provincia < 1 || provincia > 24) {
           return {
             valid: false,
@@ -224,7 +494,6 @@
           };
         }
 
-        // Personas naturales tienen tercer dígito menor a 6
         if (tercerDigito >= 6) {
           return {
             valid: false,
@@ -236,9 +505,7 @@
         let suma = 0;
         for (let i = 0; i < COEFICIENTES_CEDULA.length; i++) {
           let producto = digitos[i] * COEFICIENTES_CEDULA[i];
-          if (producto >= 10) {
-            producto -= 9;
-          }
+          if (producto >= 10) producto -= 9;
           suma += producto;
         }
 
@@ -261,13 +528,9 @@
         const bytes = new TextEncoder().encode(String(plainText));
         const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
         const xored = new Uint8Array(bytes.length);
-        for (let i = 0; i < bytes.length; i++) {
-          xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
-        }
+        for (let i = 0; i < bytes.length; i++) xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
         let binary = '';
-        for (let i = 0; i < xored.length; i++) {
-          binary += String.fromCharCode(xored[i]);
-        }
+        for (let i = 0; i < xored.length; i++) binary += String.fromCharCode(xored[i]);
         return 'ENC::' + btoa(binary);
       }
 
@@ -282,9 +545,7 @@
           errorEl.textContent = message;
           errorEl.style.display = 'block';
         }
-        if (passInput) {
-          passInput.style.borderColor = '#dc2626';
-        }
+        if (passInput) passInput.classList.add('is-invalid');
       }
 
       function clearCedulaError() {
@@ -294,8 +555,22 @@
           errorEl.textContent = '';
           errorEl.style.display = 'none';
         }
-        if (passInput) {
-          passInput.style.borderColor = '#cbd5e1';
+        if (passInput) passInput.classList.remove('is-invalid');
+      }
+
+      function syncSubmitState() {
+        const submitBtn = document.getElementById('btn-login-submit');
+        const passEl = document.getElementById('login-pass');
+        if (!submitBtn) return;
+
+        if (currentRole === 'estudiante') {
+          const check = validarCedulaEcuatoriana(passEl ? passEl.value : '');
+          const ok = check.valid;
+          submitBtn.dataset.cedulaValid = ok ? 'true' : 'false';
+          submitBtn.style.opacity = ok ? '1' : '0.72';
+        } else {
+          submitBtn.dataset.cedulaValid = 'true';
+          submitBtn.style.opacity = '1';
         }
       }
 
@@ -317,6 +592,12 @@
 
       window.setRole = function(role) {
         currentRole = role;
+        if (pendingRedirectTimer) {
+          clearTimeout(pendingRedirectTimer);
+          pendingRedirectTimer = null;
+        }
+        isRedirecting = false;
+
         const btnEst = document.getElementById('btn-estudiante');
         const btnPsi = document.getElementById('btn-psicologa');
         const btnLic = document.getElementById('btn-licenciado');
@@ -330,13 +611,7 @@
         const labelPassword = document.getElementById('label-password');
         const inputPass = document.getElementById('login-pass');
 
-        btnEst.style.background = 'transparent';
-        btnEst.style.color = '#64748b';
-        btnPsi.style.background = 'transparent';
-        btnPsi.style.color = '#64748b';
-        btnLic.style.background = 'transparent';
-        btnLic.style.color = '#64748b';
-
+        [btnEst, btnPsi, btnLic].forEach((b) => b?.classList.remove('is-active'));
         clearCedulaError();
 
         if (inputRoleCode) {
@@ -349,8 +624,7 @@
         }
 
         if (role === 'estudiante') {
-          btnEst.style.background = '#4f46e5';
-          btnEst.style.color = 'white';
+          btnEst?.classList.add('is-active');
           labelUser.textContent = 'Usuario o correo';
           inputUser.placeholder = 'Ingresa tu usuario';
           if (roleCodeBox) roleCodeBox.style.display = 'none';
@@ -362,8 +636,7 @@
             inputPass.setAttribute('inputmode', 'numeric');
           }
         } else if (role === 'psicologa') {
-          btnPsi.style.background = '#4f46e5';
-          btnPsi.style.color = 'white';
+          btnPsi?.classList.add('is-active');
           labelUser.textContent = 'Nombre o usuario profesional';
           inputUser.placeholder = 'Ej. Dra. Laura Gómez';
           if (roleCodeBox) roleCodeBox.style.display = 'block';
@@ -375,26 +648,27 @@
             inputPass.removeAttribute('maxlength');
           }
         } else if (role === 'licenciado') {
-          btnLic.style.background = '#4f46e5';
-          btnLic.style.color = 'white';
+          btnLic?.classList.add('is-active');
           labelUser.textContent = 'Nombre del Docente';
-          inputUser.placeholder = 'Ej. Lic. Carlos Pérez';
+          inputUser.placeholder = 'Ej. Carlos Guano';
           if (roleCodeBox) roleCodeBox.style.display = 'block';
           if (labelRoleCode) labelRoleCode.textContent = 'Código único de docente';
-          if (inputRoleCode) inputRoleCode.placeholder = 'Ingresa el código de docente';
+          if (inputRoleCode) inputRoleCode.placeholder = 'Ej. CG-2026';
           if (passwordBox) passwordBox.style.display = 'none';
           if (inputPass) {
             inputPass.value = '';
             inputPass.removeAttribute('maxlength');
           }
         }
+        syncSubmitState();
       };
 
       const passInputEl = document.getElementById('login-pass');
       if (passInputEl) {
-        passInputEl.addEventListener('input', () => {
+        const validarEnVivo = () => {
           if (currentRole !== 'estudiante') {
             clearCedulaError();
+            syncSubmitState();
             return;
           }
 
@@ -409,18 +683,21 @@
             showCedulaError(`La cédula debe tener exactamente 10 dígitos (llevas ${digitsOnly.length}).`);
           } else if (digitsOnly.length === 10) {
             const check = validarCedulaEcuatoriana(digitsOnly);
-            if (!check.valid) {
-              showCedulaError(check.inlineText);
-            } else {
-              clearCedulaError();
-            }
+            if (!check.valid) showCedulaError(check.inlineText);
+            else clearCedulaError();
           } else {
             clearCedulaError();
           }
-        });
+          syncSubmitState();
+        };
+
+        passInputEl.addEventListener('input', validarEnVivo);
+        passInputEl.addEventListener('blur', validarEnVivo);
       }
 
       window.handleLogin = function() {
+        if (isRedirecting) return;
+
         const userEl = document.getElementById('login-user');
         const roleCodeEl = document.getElementById('login-role-code');
         const passEl = document.getElementById('login-pass');
@@ -439,17 +716,28 @@
 
         if (currentRole === 'estudiante') {
           const cedulaCheck = validarCedulaEcuatoriana(passEl ? passEl.value : '');
-          if (!cedulaCheck.valid) {
+          if (!cedulaCheck.valid || cedulaCheck.value.length !== 10) {
+            if (pendingRedirectTimer) {
+              clearTimeout(pendingRedirectTimer);
+              pendingRedirectTimer = null;
+            }
+            isRedirecting = false;
             showCedulaError(cedulaCheck.inlineText);
+            syncSubmitState();
             if (passEl) passEl.focus();
             window.showToast(cedulaCheck.toastText, 'error');
             return;
           }
           clearCedulaError();
+          syncSubmitState();
+          isRedirecting = true;
+          sessionStorage.clear();
+          localStorage.removeItem('teacher_user');
+          localStorage.removeItem('teacher_code');
           setEncryptedSession('student_user', user);
           setEncryptedSession('student_cedula', cedulaCheck.value);
           window.showToast('Cédula ecuatoriana válida. Ingresando...', 'success');
-          setTimeout(() => {
+          pendingRedirectTimer = setTimeout(() => {
             window.location.href = '/estudiante';
           }, 300);
         } else if (currentRole === 'psicologa') {
@@ -461,10 +749,14 @@
             window.showToast('Código único de psicóloga incorrecto.', 'error');
             return;
           }
+          isRedirecting = true;
+          sessionStorage.clear();
+          localStorage.removeItem('teacher_user');
+          localStorage.removeItem('teacher_code');
           setEncryptedSession('psych_user', user);
           setEncryptedSession('psych_code_verified', 'true');
           window.showToast('Acceso concedido.', 'success');
-          setTimeout(() => {
+          pendingRedirectTimer = setTimeout(() => {
             window.location.href = '/psicologa';
           }, 300);
         } else if (currentRole === 'licenciado') {
@@ -472,14 +764,23 @@
             window.showToast('Por favor ingresa el código único de docente.', 'error');
             return;
           }
-          if (roleCode !== CODIGO_DOCENTE) {
-            window.showToast('Código único de docente incorrecto.', 'error');
+          const docenteValido = validarCredencialDocente(user, roleCode);
+          if (!docenteValido) {
+            window.showToast('Nombre o código único de docente incorrectos.', 'error');
             return;
           }
-          setEncryptedSession('licenciado_user', user);
-          setEncryptedSession('teacher_code_verified', 'true');
-          window.showToast('Acceso concedido.', 'success');
-          setTimeout(() => {
+          isRedirecting = true;
+          const cifrado = encryptClientData(docenteValido.nombre);
+          sessionStorage.clear();
+          sessionStorage.setItem('user_role', 'licenciado');
+          sessionStorage.setItem('teacher_user', cifrado);
+          sessionStorage.setItem('teacher_code', docenteValido.codigo);
+          sessionStorage.setItem('licenciado_user', cifrado);
+          sessionStorage.setItem('teacher_code_verified', encryptClientData('true'));
+          localStorage.setItem('teacher_user', cifrado);
+          localStorage.setItem('teacher_code', docenteValido.codigo);
+          window.showToast(`Bienvenido/a, ${docenteValido.nombre}.`, 'success');
+          pendingRedirectTimer = setTimeout(() => {
             window.location.href = '/licenciado';
           }, 300);
         }
@@ -496,6 +797,8 @@
           });
         }
       });
+
+      syncSubmitState();
     </script>
   </body>
 </html>

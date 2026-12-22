@@ -1,5 +1,6 @@
 ---
 // src/pages/licenciado.astro
+import '../styles/tarjetas.css';
 ---
 <html lang="es">
   <head>
@@ -7,20 +8,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIAP - Panel Docente</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-      * { box-sizing: border-box; }
+<style>
+      *, *::before, *::after { box-sizing: border-box; }
 
       html, body {
         margin: 0;
         padding: 0;
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        background: linear-gradient(135deg, #eef0ff 0%, #e5e8ff 55%, #dfe3ff 100%);
+        background: radial-gradient(circle at top left, #e0e7ff 0%, #eef2ff 45%, #e2e8f0 100%);
         color: #0f172a;
         min-height: 100vh;
         overflow-x: hidden;
       }
 
-      .doc-shell {
+      .teacher-shell {
         min-height: 100vh;
         padding: 1.25rem;
         display: flex;
@@ -28,57 +29,57 @@
         justify-content: center;
       }
 
-      .doc-frame {
+      .teacher-frame {
         width: 100%;
         max-width: 1380px;
         min-height: calc(100vh - 2.5rem);
         display: flex;
-        border-radius: 1.65rem;
+        border-radius: 1.75rem;
         overflow: hidden;
-        background: linear-gradient(135deg, #f3f4ff 0%, #eceeff 55%, #e5e7ff 100%);
-        box-shadow: 0 24px 60px rgba(30, 27, 75, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.88);
+        background: linear-gradient(145deg, #f5f7ff 0%, #eef0ff 60%, #e4e7ff 100%);
+        box-shadow: 0 26px 64px rgba(15, 23, 42, 0.18);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
       }
 
-      .doc-aside {
+      .teacher-aside {
         position: relative;
-        width: 250px;
+        width: 260px;
         flex-shrink: 0;
-        background: linear-gradient(180deg, #090d22 0%, #111639 58%, #1d1a4e 100%);
+        background: linear-gradient(180deg, #090d22 0%, #111639 58%, #1e1b4b 100%);
         color: #ffffff;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 1.85rem 1.25rem;
+        padding: 1.85rem 1.2rem;
         overflow: hidden;
         z-index: 10;
       }
 
-      .doc-aside-content { position: relative; z-index: 2; }
+      .teacher-aside-content { position: relative; z-index: 2; }
 
-      .doc-brand-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 0.95rem;
+      .teacher-brand-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 1rem;
         display: grid;
         place-items: center;
         font-size: 1.2rem;
-        color: #f5d0fe;
-        background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(79, 70, 229, 0.22));
-        box-shadow: 0 0 22px rgba(139, 92, 246, 0.55);
+        color: #e0e7ff;
+        background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+        box-shadow: 0 0 24px rgba(79, 70, 229, 0.55);
         animation: heartBeat 2.4s ease-in-out infinite;
         flex-shrink: 0;
       }
 
-      .doc-nav-btn {
+      .teacher-nav-btn {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.82rem 1rem;
+        gap: 0.72rem;
+        padding: 0.85rem 1rem;
         border: none;
-        border-radius: 0.9rem;
+        border-radius: 0.95rem;
         font-weight: 600;
-        font-size: 0.94rem;
+        font-size: 0.92rem;
         cursor: pointer;
         text-align: left;
         width: 100%;
@@ -87,15 +88,29 @@
         transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
       }
 
-      .doc-nav-btn:hover { color: #ffffff; transform: translateX(3px); }
-
-      .doc-nav-btn.is-active {
-        background: linear-gradient(90deg, #5b4df5 0%, #7c5dfa 100%);
+      .teacher-nav-btn:hover {
         color: #ffffff;
-        box-shadow: 0 8px 22px rgba(109, 93, 250, 0.42);
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateX(4px);
       }
 
-      .doc-waves {
+      .teacher-nav-btn.is-active {
+        background: linear-gradient(90deg, #4f46e5 0%, #0284c7 100%);
+        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+      }
+
+      .teacher-nav-badge {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        font-size: 0.74rem;
+        font-weight: 800;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .teacher-waves {
         position: absolute;
         left: 0;
         bottom: 0;
@@ -108,7 +123,7 @@
       .wave-drift-a { animation: waveDriftA 8s ease-in-out infinite; }
       .wave-drift-b { animation: waveDriftB 10s ease-in-out infinite; }
 
-      .doc-main {
+      .teacher-main {
         position: relative;
         flex: 1;
         min-width: 0;
@@ -120,104 +135,249 @@
         gap: 1.5rem;
       }
 
-      .doc-header-card {
+      /* CABECERA CON CONTRASTE MARCADO */
+      .teacher-header-card {
         position: relative;
         overflow: hidden;
-        background: linear-gradient(115deg, #f5f6ff 0%, #e7e8ff 55%, #ddd6fe 100%);
-        padding: 1.65rem 1.85rem 1.65rem 2.1rem;
-        border-radius: 1.5rem;
-        border: 1px solid rgba(255, 255, 255, 0.92);
+        padding: 1.6rem 1.8rem 1.6rem 2.25rem;
+        background: linear-gradient(120deg, #ffffff 0%, #eef2ff 58%, #dbeafe 100%);
+        border-radius: 1.6rem;
+        border: 1.5px solid rgba(255, 255, 255, 0.98);
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 1.25rem;
-        box-shadow: 0 14px 34px rgba(79, 70, 229, 0.1);
+        box-shadow: 0 16px 38px rgba(30, 27, 75, 0.12);
       }
 
-      .doc-header-card > * { position: relative; z-index: 1; }
+      .teacher-header-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        background: linear-gradient(180deg, #4f46e5 0%, #0ea5e9 100%);
+      }
 
-      .doc-header-art {
-        width: 220px;
-        height: 132px;
+      .teacher-header-card > * { position: relative; z-index: 1; }
+
+      .teacher-role-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.74rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #0369a1;
+        background: #e0f2fe;
+        border: 1px solid #bae6fd;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.45rem;
+      }
+
+      /* MARCO LUMINOSO IGUAL AL ANTERIOR + DETALLE DOCENTE */
+      .teacher-art-frame {
+        position: relative;
+        width: 194px;
+        height: 122px;
+        border-radius: 1.3rem;
+        padding: 0.38rem;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(186, 230, 253, 0.75));
+        border: 2px solid #ffffff;
+        box-shadow:
+          0 12px 28px rgba(2, 132, 199, 0.2),
+          0 0 0 2px rgba(79, 70, 229, 0.18),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+        overflow: hidden;
         flex-shrink: 0;
+      }
+
+      .teacher-header-art {
+        width: 100%;
+        height: 100%;
+        border-radius: 0.95rem;
+        display: block;
         pointer-events: none;
       }
 
-      .doc-head-breath { animation: headBreath 4.6s ease-in-out infinite; }
-      .doc-heart-beat { animation: heartBeat 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      .doc-float-heart { animation: docHeartFloat 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .teacher-head-breath { animation: headBreath 4.6s ease-in-out infinite; }
+      .teacher-heart-beat { animation: heartBeat 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .teacher-float-heart { animation: teacherHeartFloat 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
-      .doc-card {
-        background: rgba(255, 255, 255, 0.95);
-        padding: 1.75rem;
-        border-radius: 1.45rem;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.08);
-      }
-
-      .doc-grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-      }
-
-      .doc-label {
-        display: block;
-        font-size: 0.82rem;
-        font-weight: 700;
-        color: #334155;
-        margin-bottom: 0.35rem;
-      }
-
-      .doc-input, .doc-select, .doc-textarea {
-        width: 100%;
-        padding: 0.72rem 0.9rem;
-        border: 1px solid #cbd5e1;
-        border-radius: 0.85rem;
+      .teacher-card {
+        position: relative;
         background: #ffffff;
+        padding: 1.8rem 1.9rem;
+        border-radius: 1.55rem;
+        border: 1.5px solid #cbd5e1;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      }
+
+      .teacher-field-label {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #1e293b;
+        display: block;
+        margin-bottom: 0.42rem;
+      }
+
+      .teacher-input {
+        width: 100%;
+        padding: 0.82rem 1rem;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 0.95rem;
+        background: #f8fafc;
         color: #0f172a;
-        font-size: 0.92rem;
+        font-size: 0.94rem;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .teacher-input:focus {
         outline: none;
-        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        background: #ffffff;
+        border-color: #0284c7;
+        box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
       }
 
-      .doc-input:focus, .doc-select:focus, .doc-textarea:focus {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
-      }
-
-      .doc-textarea {
-        min-height: 115px;
-        resize: vertical;
-        font-family: inherit;
-      }
-
-      .doc-btn-primary {
-        background: linear-gradient(90deg, #5b21b6 0%, #6366f1 100%);
+      .teacher-btn-primary {
+        background: linear-gradient(90deg, #4f46e5 0%, #0284c7 100%);
         color: #ffffff;
         border: none;
-        padding: 0.82rem 1.5rem;
+        padding: 0.9rem 1.6rem;
         border-radius: 999px;
         font-weight: 700;
-        font-size: 0.94rem;
+        font-size: 0.95rem;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
-        box-shadow: 0 10px 22px rgba(99, 102, 241, 0.32);
+        gap: 0.6rem;
+        box-shadow: 0 12px 24px rgba(2, 132, 199, 0.32);
         transition: transform 0.18s ease, filter 0.18s ease;
       }
 
-      .doc-btn-primary:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
-      .doc-btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+      .teacher-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-      .doc-history-item {
-        padding: 1.15rem 1.3rem;
-        border-radius: 1.1rem;
-        border: 1px solid #e2e8f0;
+      /* TARJETAS DE REPORTES ENVIADOS (EVITA QUE LA INSIGNIA SUBA O TAPE) */
+      .teacher-report-card {
+        position: relative;
+        padding: 1.25rem 1.4rem;
+        border-radius: 1.2rem;
+        border: 1.5px solid #e2e8f0;
+        border-left: 6px solid #4f46e5;
         background: #ffffff;
-        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.05);
-        animation: siapFadeUp 0.24s ease-out;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .teacher-report-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(79, 70, 229, 0.12);
+      }
+
+      .teacher-report-card [class*="badge"],
+      .teacher-report-card [class*="severity"],
+      .teacher-report-card [class*="pill"],
+      .teacher-report-card span[style*="position: absolute"],
+      .teacher-report-card span[style*="float"] {
+        position: static !important;
+        float: none !important;
+        margin-top: 0.45rem !important;
+        align-self: flex-start !important;
+        display: inline-flex !important;
+        clear: both !important;
+      }
+
+      .report-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 0.35rem;
+      }
+
+      /* TARJETAS DE SEGUIMIENTO / GOOGLE DOCS (BOTÓN SIEMPRE DEBAJO DEL TEXTO) */
+      .seguimiento-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 1.2rem 1.35rem;
+        border: 1.5px solid #e2e8f0;
+        border-left: 6px solid #0284c7;
+        border-radius: 1.15rem;
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      }
+
+      .seguimiento-card-meta {
+        margin: 0.25rem 0 0 0;
+        line-height: 1.5;
+        color: #475569;
+        font-size: 0.9rem;
+        clear: both;
+      }
+
+      .seguimiento-open-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-top: 0.35rem !important;
+        position: relative !important;
+        float: none !important;
+        clear: both !important;
+        z-index: 1;
+      }
+
+      .teacher-guide-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.15rem;
+      }
+
+      .teacher-guide-item {
+        padding: 1.35rem 1.35rem;
+        border-radius: 1.25rem;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        border: 1.5px solid #dbeafe;
+        border-top: 5px solid #4f46e5;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .teacher-guide-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .teacher-guide-step {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #64748b;
+        background: #f1f5f9;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .teacher-guide-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 0.95rem;
+        display: grid;
+        place-items: center;
+        font-size: 1.05rem;
+        background: #eef2ff;
+        color: #4f46e5;
       }
 
       #siap-toast-container {
@@ -231,11 +391,14 @@
         max-width: 360px;
       }
       .siap-toast {
-        padding: 0.85rem 1.1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.85rem 1rem;
         border-radius: 0.9rem;
         color: #ffffff;
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: 500;
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
         animation: siapFadeUp 0.22s ease-out;
       }
@@ -246,32 +409,95 @@
       @keyframes siapFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
       @keyframes headBreath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-      @keyframes docHeartFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-      @keyframes waveDriftA { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
-      @keyframes waveDriftB { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
+      @keyframes teacherHeartFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes waveDriftA { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
+      @keyframes waveDriftB { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-14px); } }
 
-      @media (max-width: 1024px) { .doc-header-art { display: none; } }
+      @media (max-width: 1024px) {
+        .teacher-art-frame { display: none; }
+      }
+
       @media (max-width: 860px) {
-        .doc-shell { padding: 0.5rem; }
-        .doc-frame { flex-direction: column; border-radius: 1.15rem; }
-        .doc-aside { width: 100%; }
-        .doc-main { padding: 1rem; }
-        .doc-grid-2 { grid-template-columns: 1fr; }
-        .doc-header-card { flex-direction: column; align-items: flex-start; padding-left: 1.4rem; }
-        #doc-header-title, #doc-user-name { white-space: normal; }
+        .teacher-shell { padding: 0.5rem; }
+        .teacher-frame { flex-direction: column; border-radius: 1.15rem; }
+        .teacher-aside { width: 100%; }
+        .teacher-main { padding: 1rem; }
+        .teacher-header-card { flex-direction: column; align-items: flex-start; padding-left: 1.45rem; }
+        #teacher-header-title, #teacher-user-name { white-space: normal; }
+      }
+      /* Separar insignia en Mis reportes */
+      #teacher-reports-list > div > *:last-child,
+      .teacher-report-card > *:last-child {
+        margin-top: 0.75rem !important;
+        display: inline-flex !important;
+      }
+
+      /* Separar el botón Abrir Google Docs del texto superior */
+      #teacher-seguimiento-list a[href*="docs.google.com"],
+      .seguimiento-card a,
+      .seguimiento-open-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        margin-top: 1.15rem !important;
+        padding: 0.65rem 1.2rem !important;
+        line-height: 1.2 !important;
+        height: auto !important;
+        position: relative !important;
+        top: 0 !important;
+      }
+
+      #teacher-seguimiento-list > div {
+        padding-bottom: 0.35rem !important;
+      }
+      .siap-card-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 1.15rem 1.3rem;
+        border-radius: 1.15rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid #4f46e5;
+        box-shadow: 0 10px 24px rgba(30, 27, 75, 0.08);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .siap-card-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(79, 70, 229, 0.13);
+      }
+      .siap-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .siap-card-title { font-weight: 800; font-size: 1rem; color: #0f172a; }
+      .siap-card-meta { font-size: 0.82rem; color: #64748b; line-height: 1.45; }
+      .siap-card-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
+      .siap-pill-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.24rem 0.72rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        background: #eef2ff;
+        color: #4338ca;
       }
     </style>
   </head>
   <body>
-    <div id="siap-toast-container" aria-live="polite"></div>
+    <div class="teacher-shell">
+      <div class="teacher-frame">
+        <div id="siap-toast-container" aria-live="polite"></div>
 
-    <div class="doc-shell">
-      <div class="doc-frame">
-        <!-- SIDEBAR -->
-        <aside class="doc-aside">
-          <div class="doc-aside-content">
+        <!-- PANEL LATERAL OSCURO -->
+        <aside class="teacher-aside">
+          <div class="teacher-aside-content">
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.2rem; padding: 0 0.35rem;">
-              <div class="doc-brand-icon">
+              <div class="teacher-brand-icon">
                 <i class="fa-regular fa-heart"></i>
               </div>
               <div>
@@ -281,157 +507,270 @@
             </div>
 
             <nav style="display: flex; flex-direction: column; gap: 0.45rem;">
-              <button type="button" id="d-nav-reportar" class="doc-nav-btn is-active" onclick="window.switchDocTab('reportar')">
-                <i class="fa-solid fa-file-medical"></i> Reportar caso
+              <button type="button" onclick="switchTeacherTab('reportar')" id="t-nav-reportar" class="teacher-nav-btn is-active">
+                <i class="fa-solid fa-file-circle-plus"></i> Reportar caso
               </button>
-              <button type="button" id="d-nav-historial" class="doc-nav-btn" onclick="window.switchDocTab('historial')">
-                <i class="fa-solid fa-clock-rotate-left"></i> Mis reportes
+              <button type="button" onclick="switchTeacherTab('historial')" id="t-nav-historial" class="teacher-nav-btn">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Mis reportes</span>
+                <span id="t-nav-historial-count" class="teacher-nav-badge">0</span>
               </button>
-              <button type="button" id="d-nav-guia" class="doc-nav-btn" onclick="window.switchDocTab('guia')">
+              <button type="button" onclick="switchTeacherTab('guia')" id="t-nav-guia" class="teacher-nav-btn">
                 <i class="fa-solid fa-circle-info"></i> Guía rápida
+                <button type="button" id="t-nav-seguimiento" class="teacher-nav-btn" onclick="window.switchTeacherTab('seguimiento')">
+                  <i class="fa-solid fa-link"></i>
+                  <span>Seguimiento</span>
+                  <span id="t-nav-seguimiento-count" class="psych-nav-badge">0</span>
+                </button>
               </button>
             </nav>
           </div>
 
-          <div class="doc-aside-content">
+          <div class="teacher-aside-content">
             <a href="/" onclick="sessionStorage.clear()" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; font-size: 0.94rem;">
               <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
             </a>
           </div>
 
-          <svg class="doc-waves" viewBox="0 0 260 190" preserveAspectRatio="none" aria-hidden="true">
-            <path class="wave-drift-a" d="M-20,105 C55,62 135,140 280,82 L280,210 L-20,210 Z" fill="#4f46e5" opacity="0.38" />
-            <path class="wave-drift-b" d="M-20,138 C80,102 160,170 280,122 L280,210 L-20,210 Z" fill="#7c3aed" opacity="0.46" />
+          <svg class="teacher-waves" viewBox="0 0 260 190" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-drift-a" d="M-20,105 C55,62 135,140 280,82 L280,210 L-20,210 Z" fill="#0284c7" opacity="0.35" />
+            <path class="wave-drift-b" d="M-20,138 C80,102 160,170 280,122 L280,210 L-20,210 Z" fill="#4f46e5" opacity="0.48" />
           </svg>
         </aside>
 
-        <!-- MAIN -->
-        <main class="doc-main">
-          <div class="doc-header-card">
+        <!-- ÁREA PRINCIPAL -->
+        <main class="teacher-main">
+          <!-- CABECERA -->
+          <div class="teacher-header-card">
             <div>
-              <h1 id="doc-header-title" style="font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0; white-space: nowrap;">Panel Docente - SIAP</h1>
+              <div class="teacher-role-pill">
+                <i class="fa-solid fa-chalkboard-user"></i> Docente · SIAP
+              </div>
+              <h1 id="teacher-header-title" style="font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0; white-space: nowrap;">Panel Docente - Docente</h1>
               <p style="color: #475569; font-size: 0.95rem; margin: 0;">Registra observaciones y alertas oportunas para el departamento de psicología.</p>
             </div>
 
             <div style="display: flex; align-items: center; gap: 0.95rem; flex-shrink: 0;">
-              <div id="doc-avatar" style="width: 52px; height: 52px; background: linear-gradient(135deg, #5b21b6, #6366f1); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);">
+              <div id="teacher-avatar-initials" style="width: 52px; height: 52px; background: linear-gradient(135deg, #4f46e5, #0284c7); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);">
                 DC
               </div>
               <div>
-                <div id="doc-user-name" style="font-weight: 700; color: #0f172a; font-size: 1rem; white-space: nowrap;">Docente</div>
+                <div id="teacher-user-name" style="font-weight: 700; color: #0f172a; font-size: 1rem; white-space: nowrap;">Docente</div>
                 <div style="font-size: 0.82rem; color: #64748b;">Seguimiento escolar</div>
               </div>
             </div>
 
-            <svg class="doc-header-art" viewBox="0 0 260 150" aria-hidden="true">
-              <defs>
-                <linearGradient id="docMindGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8b5cf6" />
-                  <stop offset="60%" stop-color="#6366f1" />
-                  <stop offset="100%" stop-color="#4338ca" />
-                </linearGradient>
-                <radialGradient id="docHeartGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.95" />
-                  <stop offset="100%" stop-color="#c084fc" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <path class="wave-drift-a" d="M-15,112 C65,75 145,128 275,86 L275,165 L-15,165 Z" fill="#c4b5fd" opacity="0.55" />
-              <g class="doc-float-heart">
-                <path d="M98,42 C93,36 84,38 84,46 C84,54 98,63 98,63 C98,63 112,54 112,46 C112,38 103,36 98,42 Z" fill="#a5b4fc" opacity="0.9" />
-              </g>
-              <g class="doc-head-breath">
-                <path d="M148,154 C153,120 169,102 188,93 L188,75 C176,74 171,65 173,54 L159,51 L170,39 C169,12 192,0 224,0 C240,0 250,10 252,34 L252,154 Z" fill="url(#docMindGrad)" />
-                <circle class="doc-heart-beat" cx="212" cy="52" r="26" fill="url(#docHeartGlow)" />
-                <path class="doc-heart-beat" d="M212,43 C206,36 196,38 196,47 C196,55 212,65 212,65 C212,65 228,55 228,47 C228,38 218,36 212,43 Z" fill="#fdf4ff" />
-              </g>
-            </svg>
+            <div class="teacher-art-frame" aria-hidden="true">
+              <svg class="teacher-header-art" viewBox="0 0 260 154">
+                <defs>
+                  <linearGradient id="teacherArtBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e0f2fe" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                  </linearGradient>
+                  <linearGradient id="teacherMindGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="60%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#3730a3" />
+                  </linearGradient>
+                  <radialGradient id="teacherHeartGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                    <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <rect x="0" y="0" width="260" height="154" fill="url(#teacherArtBg)" />
+                <path class="wave-drift-a" d="M-20,118 C60,86 140,136 280,98 L280,165 L-20,165 Z" fill="#93c5fd" opacity="0.65" />
+
+                <g class="teacher-float-heart">
+                  <path d="M92,48 C87,42 78,44 78,52 C78,60 92,69 92,69 C92,69 106,60 106,52 C106,44 97,42 92,48 Z" fill="#3b82f6" opacity="0.92" />
+                </g>
+
+                <g class="teacher-head-breath">
+                  <path d="M150,154 C155,122 170,105 188,96 L188,78 C176,77 172,68 174,58 L161,55 L171,44 C170,18 192,8 222,8 C236,8 245,17 247,40 L247,154 Z" fill="url(#teacherMindGrad)" />
+                  <circle class="teacher-heart-beat" cx="210" cy="56" r="24" fill="url(#teacherHeartGlow)" />
+                  <path class="teacher-heart-beat" d="M210,47 C204,40 194,42 194,51 C194,59 210,69 210,69 C210,69 226,59 226,51 C226,42 216,40 210,47 Z" fill="#ffffff" />
+                </g>
+              </svg>
+            </div>
           </div>
 
-          <!-- VISTA: REPORTAR -->
-          <section id="d-view-reportar" class="doc-section doc-card" style="animation: siapFadeUp 0.24s ease-out;">
-            <h2 style="margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Nueva observación estudiantil</h2>
-            <p style="margin: 0 0 1.25rem; color: #64748b; font-size: 0.92rem;">Este reporte llegará directamente al panel de Psicología para su revisión.</p>
+          <!-- VISTA 1: REPORTAR CASO -->
+          <div id="t-view-reportar" class="teacher-section teacher-card" style="display: flex; flex-direction: column; gap: 1.25rem; animation: siapFadeUp 0.25s ease-out;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; padding-bottom: 0.9rem; border-bottom: 1.5px solid #e2e8f0;">
+              <div>
+                <h2 style="font-size: 1.38rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;">Nueva observación estudiantil</h2>
+                <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Este reporte llegará directamente al panel de Psicología para su revisión.</p>
+              </div>
+              <span style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.85rem; border-radius: 999px;">
+                <i class="fa-solid fa-lock"></i> Canal confidencial
+              </span>
+            </div>
 
-            <form id="doc-report-form" style="display: flex; flex-direction: column; gap: 1rem;">
-              <div class="doc-grid-2">
+            <form id="teacher-report-form" style="display: flex; flex-direction: column; gap: 1.1rem;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
                 <div>
-                  <label class="doc-label" for="doc-student-name">Nombre del estudiante</label>
-                  <input id="doc-student-name" class="doc-input" type="text" placeholder="Ej. Rider Espinoza" required />
+                  <label for="t-student" class="teacher-field-label">Nombre del estudiante</label>
+                  <input type="text" id="t-student" class="teacher-input" placeholder="Ej. Rider Espinoza" required />
                 </div>
                 <div>
-                  <label class="doc-label" for="doc-curso">Curso / Paralelo</label>
-                  <input id="doc-curso" class="doc-input" type="text" placeholder="Ej. 3ro BTI - A" required />
+                  <label for="t-grade" class="teacher-field-label">Curso / Paralelo</label>
+                  <input type="text" id="t-grade" class="teacher-input" placeholder="Ej. 3ro BTI - A" required />
                 </div>
               </div>
 
-              <div class="doc-grid-2">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
                 <div>
-                  <label class="doc-label" for="doc-nivel">Nivel de prioridad</label>
-                  <select id="doc-nivel" class="doc-select">
+                  <label for="t-priority" class="teacher-field-label">Nivel de prioridad</label>
+                  <select id="t-priority" class="teacher-input">
                     <option value="Moderada">Moderada</option>
                     <option value="Alta">Alta</option>
                     <option value="Urgente">Urgente</option>
                   </select>
                 </div>
                 <div>
-                  <label class="doc-label" for="doc-motivo-corto">Motivo principal</label>
-                  <select id="doc-motivo-corto" class="doc-select">
+                  <label for="t-category" class="teacher-field-label">Motivo principal</label>
+                  <select id="t-category" class="teacher-input">
                     <option value="Aislamiento o cambio de conducta">Aislamiento o cambio de conducta</option>
-                    <option value="Bajo rendimiento repentino">Bajo rendimiento repentino</option>
                     <option value="Conflictos en el aula">Conflictos en el aula</option>
-                    <option value="Posible ansiedad o cansancio">Posible ansiedad o cansancio</option>
+                    <option value="Bajo rendimiento repentino">Bajo rendimiento repentino</option>
+                    <option value="Posible situación familiar o de riesgo">Posible situación familiar o de riesgo</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="doc-label" for="doc-observacion">Observación detallada</label>
-                <textarea id="doc-observacion" class="doc-textarea" placeholder="Describe brevemente lo observado en clase, fecha aproximada y contexto..." required></textarea>
+                <label for="t-notes" class="teacher-field-label">Observación detallada</label>
+                <textarea id="t-notes" rows="4" class="teacher-input" style="resize: vertical; min-height: 115px;" placeholder="Describe brevemente lo observado en clase, fecha aproximada y contexto..." required></textarea>
               </div>
 
-              <div style="display: flex; justify-content: flex-end;">
-                <button id="doc-submit-btn" type="submit" class="doc-btn-primary">
+              <div style="display: flex; justify-content: flex-end; gap: 0.75rem; padding-top: 0.3rem;">
+                <button type="submit" class="teacher-btn-primary">
                   <i class="fa-solid fa-paper-plane"></i> Enviar reporte a Psicología
                 </button>
               </div>
             </form>
-          </section>
+          </div>
 
-          <!-- VISTA: HISTORIAL -->
-          <section id="d-view-historial" class="doc-section doc-card" style="display: none; animation: siapFadeUp 0.24s ease-out;">
-            <h2 style="margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Reportes enviados</h2>
-            <p style="margin: 0 0 1.15rem; color: #64748b; font-size: 0.92rem;">Registro reciente enviado desde este equipo.</p>
-            <div id="doc-history-list" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
-          </section>
+          <!-- VISTA 2: MIS REPORTES -->
+          <div id="t-view-historial" class="teacher-section teacher-card" style="display: none; flex-direction: column; gap: 1.15rem; animation: siapFadeUp 0.25s ease-out;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 0.9rem; border-bottom: 1.5px solid #e2e8f0;">
+              <div>
+                <h2 style="font-size: 1.38rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;">Reportes enviados</h2>
+                <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Registro reciente enviado desde este equipo.</p>
+              </div>
+              <span id="t-history-count" style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-size: 0.82rem; font-weight: 800; padding: 0.35rem 0.9rem; border-radius: 999px;">0 reportes</span>
+            </div>
 
-          <!-- VISTA: GUÍA -->
-          <section id="d-view-guia" class="doc-section doc-card" style="display: none; animation: siapFadeUp 0.24s ease-out;">
-            <h2 style="margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Guía rápida para docentes</h2>
-            <ul style="margin: 0; padding-left: 1.2rem; color: #334155; line-height: 1.7; font-size: 0.94rem;">
-              <li>Usa <strong>Urgente</strong> solo cuando exista riesgo inmediato o malestar evidente en el aula.</li>
-              <li>Incluye hechos concretos (ausencias, cambios de ánimo, participación) sin emitir diagnósticos.</li>
-              <li>El equipo de Psicología revisará el informe en su panel de alertas y reportes.</li>
-            </ul>
-          </section>
+            <div id="teacher-history-list" style="display: flex; flex-direction: column; gap: 0.9rem;"></div>
+          </div>
+          <div id="t-view-seguimiento" class="teacher-section" style="display: none; flex-direction: column; gap: 1rem;">
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.4rem;">
+              <h2 style="margin: 0 0 0.25rem 0; color: #0f172a;">Seguimiento (Google Docs)</h2>
+              <p id="teacher-seguimiento-sub" style="margin: 0 0 1rem 0; color: #64748b; font-size: 0.9rem;"></p>
+              <div id="teacher-seguimiento-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+            </div>
+          </div>  
+
+          <!-- VISTA 3: GUÍA RÁPIDA -->
+          <div id="t-view-guia" class="teacher-section teacher-card" style="display: none; flex-direction: column; gap: 1.25rem; animation: siapFadeUp 0.25s ease-out;">
+            <div style="padding-bottom: 0.9rem; border-bottom: 1.5px solid #e2e8f0;">
+              <h2 style="font-size: 1.38rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem 0;">Guía rápida para docentes</h2>
+              <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Criterios claros para redactar reportes útiles y oportunos.</p>
+            </div>
+
+            <div class="teacher-guide-grid">
+              <div class="teacher-guide-item" style="border-top-color: #dc2626;">
+                <div class="teacher-guide-top">
+                  <div class="teacher-guide-icon" style="background: #fee2e2; color: #dc2626;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                  </div>
+                  <span class="teacher-guide-step">01</span>
+                </div>
+                <div style="font-weight: 800; color: #0f172a; font-size: 1rem;">Prioridad Urgente</div>
+                <p style="margin: 0; color: #475569; font-size: 0.89rem; line-height: 1.55;">
+                  Usa <strong>Urgente</strong> solo cuando exista riesgo inmediato o malestar evidente en el aula.
+                </p>
+              </div>
+
+              <div class="teacher-guide-item" style="border-top-color: #0284c7;">
+                <div class="teacher-guide-top">
+                  <div class="teacher-guide-icon" style="background: #e0f2fe; color: #0284c7;">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                  </div>
+                  <span class="teacher-guide-step">02</span>
+                </div>
+                <div style="font-weight: 800; color: #0f172a; font-size: 1rem;">Hechos observables</div>
+                <p style="margin: 0; color: #475569; font-size: 0.89rem; line-height: 1.55;">
+                  Incluye hechos concretos (ausencias, cambios de ánimo, participación) sin emitir diagnósticos.
+                </p>
+              </div>
+
+              <div class="teacher-guide-item" style="border-top-color: #059669;">
+                <div class="teacher-guide-top">
+                  <div class="teacher-guide-icon" style="background: #dcfce7; color: #059669;">
+                    <i class="fa-solid fa-shield-heart"></i>
+                  </div>
+                  <span class="teacher-guide-step">03</span>
+                </div>
+                <div style="font-weight: 800; color: #0f172a; font-size: 1rem;">Seguimiento institucional</div>
+                <p style="margin: 0; color: #475569; font-size: 0.89rem; line-height: 1.55;">
+                  El equipo de Psicología revisará el informe en su panel de reportes para coordinar apoyo.
+                </p>
+              </div>
+            </div>
+          </div>
         </main>
       </div>
     </div>
 
-    <script is:inline>
+<script is:inline>
       const SIAP_CLIENT_KEY = 'SIAP-2026-SEGURIDAD-LOCAL';
       const API_URL = `http://${window.location.hostname}:8000/api`;
-      const HISTORY_KEY = 'siap_docente_reportes_local';
+      let lastTeacherDocsSnapshot = '';
 
-      function encryptClientData(plainText) {
-        if (!plainText) return '';
-        const bytes = new TextEncoder().encode(String(plainText));
-        const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
-        const xored = new Uint8Array(bytes.length);
-        for (let i = 0; i < bytes.length; i++) xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
-        let binary = '';
-        for (let i = 0; i < xored.length; i++) binary += String.fromCharCode(xored[i]);
-        return 'ENC::' + btoa(binary);
-      }
+      function showToast(message, type = 'info') {
+  let container = document.getElementById('siap-toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'siap-toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `siap-toast siap-toast-${type}`;
+  toast.textContent = message;
+
+  const colors = {
+    success: '#065f46',
+    error: '#dc2626',
+    info: '#4f46e5',
+  };
+
+  Object.assign(container.style, {
+    position: 'fixed',
+    top: '1.25rem',
+    right: '1.25rem',
+    zIndex: '999999',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.65rem',
+    maxWidth: '360px',
+  });
+
+  Object.assign(toast.style, {
+    backgroundColor: colors[type] || colors.info,
+    color: '#ffffff',
+    padding: '0.85rem 1.1rem',
+    borderRadius: '0.9rem',
+    fontSize: '0.9rem',
+    fontWeight: '700',
+    boxShadow: '0 12px 28px rgba(15, 23, 42, 0.25)',
+    opacity: '1',
+  });
+
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3200);
+}
 
       function decryptClientData(cipherText) {
         if (!cipherText) return '';
@@ -447,133 +786,301 @@
         }
       }
 
-      window.showToast = function(message, type = 'info') {
-        const container = document.getElementById('siap-toast-container');
-        if (!container) return;
-        const el = document.createElement('div');
-        el.className = `siap-toast siap-toast-${type}`;
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => el.remove(), 250);
-        }, 3200);
-      };
-
-      const docenteName =
-        decryptClientData(sessionStorage.getItem('docente_user')) ||
-        decryptClientData(sessionStorage.getItem('teacher_user')) ||
-        'Docente';
-
-      const headerEl = document.getElementById('doc-header-title');
-      if (headerEl) headerEl.textContent = `Panel Docente - ${docenteName}`;
-      const nameEl = document.getElementById('doc-user-name');
-      if (nameEl) nameEl.textContent = docenteName;
-      const avatarEl = document.getElementById('doc-avatar');
-      if (avatarEl && docenteName !== 'Docente') {
-        const parts = docenteName.replace(/^(Lic\.?|Ing\.?|MSc\.?|Prof\.?)\s+/i, '').trim().split(/\s+/);
-        avatarEl.textContent = parts.length >= 2
-          ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
-          : docenteName.substring(0, 2).toUpperCase();
+      function encryptClientData(plainText) {
+        try {
+          const bytes = new TextEncoder().encode(String(plainText));
+          const keyBytes = new TextEncoder().encode(SIAP_CLIENT_KEY);
+          const out = new Uint8Array(bytes.length);
+          for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+          let binary = '';
+          for (let i = 0; i < out.length; i++) binary += String.fromCharCode(out[i]);
+          return 'ENC::' + btoa(binary);
+        } catch {
+          return String(plainText);
+        }
       }
 
-      window.switchDocTab = function(tab) {
-        document.querySelectorAll('.doc-section').forEach((s) => { s.style.display = 'none'; });
-        document.querySelectorAll('.doc-nav-btn').forEach((b) => b.classList.remove('is-active'));
-        const target = document.getElementById(`d-view-${tab}`);
-        if (target) {
-          target.style.display = 'block';
-          target.style.animation = 'none';
-          void target.offsetWidth;
-          target.style.animation = 'siapFadeUp 0.24s ease-out';
+      function escapeHtml(text) {
+        return String(text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function safeDocsUrl(url) {
+        const clean = String(url || '').trim();
+        return /^https?:\/\//i.test(clean) ? escapeHtml(clean) : '';
+      }
+
+      function normalizarDocente(texto) {
+        return String(texto || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\b(lic\.?|licenciado|licenciada|docente|prof\.?|profesor|ing\.?|msc\.?)\b/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function guardarSesionDocente(nombre, codigo) {
+        const limpio = String(nombre || '').trim();
+        if (!limpio) return;
+        const cifrado = encryptClientData(limpio);
+        sessionStorage.setItem('user_role', 'licenciado');
+        sessionStorage.setItem('teacher_user', cifrado);
+        localStorage.setItem('teacher_user', cifrado);
+        if (codigo) {
+          sessionStorage.setItem('teacher_code', String(codigo).trim().toUpperCase());
+          localStorage.setItem('teacher_code', String(codigo).trim().toUpperCase());
         }
-        document.getElementById(`d-nav-${tab}`)?.classList.add('is-active');
+      }
+
+      function resolverNombreDocente() {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = (params.get('docente') || params.get('nombre') || '').trim();
+        if (fromQuery) {
+          guardarSesionDocente(fromQuery);
+          return fromQuery;
+        }
+
+        const rawSession = sessionStorage.getItem('teacher_user');
+        const rawLocal = localStorage.getItem('teacher_user');
+        const fromStorage = (decryptClientData(rawSession) || decryptClientData(rawLocal) || '').trim();
+        if (fromStorage && normalizarDocente(fromStorage) !== 'docente') {
+          return fromStorage;
+        }
+
+        const altKeys = ['docente_nombre', 'licenciado_nombre', 'user_name', 'usuario_nombre'];
+        for (const k of altKeys) {
+          const val = (decryptClientData(sessionStorage.getItem(k)) || decryptClientData(localStorage.getItem(k)) || '').trim();
+          if (val && normalizarDocente(val) !== 'docente') {
+            guardarSesionDocente(val);
+            return val;
+          }
+        }
+
+        return 'Docente';
+      }
+
+      const teacherName = resolverNombreDocente();
+
+      const headerTitle = document.getElementById('teacher-header-title');
+      const userNameEl = document.getElementById('teacher-user-name');
+      const avatarEl = document.getElementById('teacher-avatar-initials');
+
+      if (headerTitle) headerTitle.textContent = `Panel Docente - ${teacherName}`;
+      if (userNameEl) userNameEl.textContent = teacherName;
+      if (avatarEl && normalizarDocente(teacherName) !== 'docente') {
+        const parts = teacherName.replace(/^(Lic\.?|Prof\.?|Ing\.?|Msc\.?)\s+/i, '').trim().split(/\s+/);
+        avatarEl.textContent = parts.length >= 2
+          ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+          : teacherName.substring(0, 2).toUpperCase();
+      }
+
+      window.cerrarSesionDocente = function() {
+        sessionStorage.clear();
+        localStorage.removeItem('teacher_user');
+        localStorage.removeItem('teacher_code');
+        window.location.href = '/';
       };
 
-      function readHistory() {
+      window.cambiarDocenteSesion = function() {
+        const nuevo = window.prompt('Escribe el nombre completo del licenciado:', normalizarDocente(teacherName) === 'docente' ? '' : teacherName);
+        if (!nuevo || !nuevo.trim()) return;
+        guardarSesionDocente(nuevo.trim());
+        window.location.reload();
+      };
+
+      window.switchTeacherTab = function(tab) {
+        document.querySelectorAll('.teacher-section').forEach((sec) => { sec.style.display = 'none'; });
+        document.querySelectorAll('.teacher-nav-btn').forEach((btn) => btn.classList.remove('is-active'));
+
+        const active = document.getElementById('t-view-' + tab);
+        if (active) {
+          active.style.display = 'flex';
+          active.style.animation = 'none';
+          void active.offsetWidth;
+          active.style.animation = 'siapFadeUp 0.24s ease-out';
+        }
+        document.getElementById('t-nav-' + tab)?.classList.add('is-active');
+        if (tab === 'seguimiento') window.cargarDocumentosSeguimientoLicenciado(true);
+      };
+
+      function readLocalReports() {
+        const raw = localStorage.getItem('siap_teacher_reports');
+        if (!raw) return [];
         try {
-          const parsed = JSON.parse(decryptClientData(localStorage.getItem(HISTORY_KEY)) || '[]');
+          const parsed = JSON.parse(decryptClientData(raw));
           return Array.isArray(parsed) ? parsed : [];
         } catch {
           return [];
         }
       }
 
-      function saveHistory(items) {
-        localStorage.setItem(HISTORY_KEY, encryptClientData(JSON.stringify(items.slice(0, 30))));
+      function saveLocalReports(list) {
+        localStorage.setItem('siap_teacher_reports', encryptClientData(JSON.stringify(list)));
       }
 
-      function renderHistory() {
-        const box = document.getElementById('doc-history-list');
-        if (!box) return;
-        const items = readHistory();
-        if (!items.length) {
-          box.innerHTML = '<p style="color:#64748b;font-size:0.9rem;">Aún no has enviado reportes desde este equipo.</p>';
+      function getPriorityStyle(priority) {
+        if (priority === 'Urgente') return { bg: '#fee2e2', color: '#b91c1c', border: '#fecaca', accent: '#dc2626' };
+        if (priority === 'Alta') return { bg: '#fef3c7', color: '#b45309', border: '#fde68a', accent: '#d97706' };
+        return { bg: '#e0f2fe', color: '#0369a1', border: '#bae6fd', accent: '#0284c7' };
+      }
+
+      function renderTeacherHistory() {
+        const listEl = document.getElementById('teacher-history-list');
+        const countBadge = document.getElementById('t-history-count');
+        const navBadge = document.getElementById('t-nav-historial-count');
+        const reports = readLocalReports();
+
+        if (countBadge) countBadge.textContent = `${reports.length} ${reports.length === 1 ? 'reporte' : 'reportes'}`;
+        if (navBadge) navBadge.textContent = String(reports.length);
+        if (!listEl) return;
+
+        if (reports.length === 0) {
+          listEl.innerHTML = '<p style="color: #64748b; font-size: 0.92rem; margin: 0;">Aún no has enviado reportes desde este equipo.</p>';
           return;
         }
-        box.innerHTML = '';
-        items.forEach((it) => {
-          const div = document.createElement('div');
-          div.className = 'doc-history-item';
-          div.innerHTML = `
-            <div style="display:flex;justify-content:space-between;gap:0.75rem;align-items:center;">
-              <strong style="color:#0f172a;">${it.estudiante} · ${it.curso}</strong>
-              <span style="font-size:0.75rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:999px;background:#eef2ff;color:#4338ca;">${it.nivel}</span>
+
+        listEl.innerHTML = '';
+        reports.forEach((r, idx) => {
+          const pStyle = getPriorityStyle(r.priority);
+          const card = document.createElement('div');
+          card.className = 'teacher-report-card';
+          card.style.display = 'flex';
+          card.style.flexDirection = 'column';
+          card.style.alignItems = 'flex-start';
+          card.style.gap = '0.55rem';
+          card.style.borderLeftColor = pStyle.accent;
+          card.style.animation = `siapFadeUp 0.22s ease-out ${Math.min(idx * 40, 200)}ms both`;
+          card.innerHTML = `
+            <div style="font-weight: 800; color: #0f172a; font-size: 1.02rem;">
+              ${escapeHtml(r.student)} · <span style="color: #0284c7; font-weight: 700;">${escapeHtml(r.grade)}</span>
             </div>
-            <div style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">${it.motivo}</div>
-            <div style="font-size:0.75rem;color:#64748b;margin-top:0.35rem;">${it.fecha}</div>
+            <div style="font-size: 0.9rem; color: #334155; line-height: 1.48;">
+              ${escapeHtml(r.category)} — ${escapeHtml(r.notes)}
+            </div>
+            <div style="font-size: 0.8rem; color: #64748b;">
+              ${escapeHtml(r.date)} · Reportado por: ${escapeHtml(r.teacher)}
+            </div>
+            <div style="margin-top: 0.25rem;">
+              <span style="display: inline-flex; align-items: center; background: ${pStyle.bg}; color: ${pStyle.color}; border: 1px solid ${pStyle.border}; padding: 0.32rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">
+                ${escapeHtml(r.priority)}
+              </span>
+            </div>
           `;
-          box.appendChild(div);
+          listEl.appendChild(card);
         });
       }
 
-      const form = document.getElementById('doc-report-form');
-      form?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById('doc-submit-btn');
-        const estudiante = document.getElementById('doc-student-name')?.value.trim() || '';
-        const curso = document.getElementById('doc-curso')?.value.trim() || '';
-        const nivel = document.getElementById('doc-nivel')?.value || 'Moderada';
-        const motivoCorto = document.getElementById('doc-motivo-corto')?.value || '';
-        const observacion = document.getElementById('doc-observacion')?.value.trim() || '';
+      window.cargarDocumentosSeguimientoLicenciado = async function(forceRender = false) {
+        const listEl = document.getElementById('teacher-seguimiento-list');
+        const subEl = document.getElementById('teacher-seguimiento-sub');
+        const badgeEl = document.getElementById('t-nav-seguimiento-count');
+        if (!listEl) return;
 
-        if (!estudiante || !curso || !observacion) {
-          window.showToast('Completa todos los campos obligatorios.', 'error');
+        const targetNorm = normalizarDocente(teacherName);
+        if (subEl) {
+          subEl.textContent = targetNorm && targetNorm !== 'docente'
+            ? `Enlaces de Google Docs asignados a ${teacherName}.`
+            : 'Ingresa tu nombre de licenciado para ver tus enlaces asignados.';
+        }
+
+        try {
+          const res = await fetch(`${API_URL}/documentos-seguimiento/`);
+          if (!res.ok) return;
+          const docs = await res.json();
+          const filtrados = Array.isArray(docs)
+            ? docs.filter((d) => targetNorm && targetNorm !== 'docente' && normalizarDocente(d.docente_nombre) === targetNorm)
+            : [];
+
+          if (badgeEl) badgeEl.textContent = String(filtrados.length);
+
+          const snap = JSON.stringify(filtrados);
+          if (!forceRender && snap === lastTeacherDocsSnapshot) return;
+          lastTeacherDocsSnapshot = snap;
+
+          if (filtrados.length === 0) {
+            listEl.innerHTML = '<p style="color: #64748b; font-size: 0.92rem; margin: 0;">No tienes enlaces de seguimiento asignados por ahora.</p>';
+            return;
+          }
+
+          listEl.innerHTML = '';
+          filtrados.forEach((d) => {
+            const href = safeDocsUrl(d.google_docs_url);
+            const card = document.createElement('div');
+            card.className = 'seguimiento-card';
+            card.style.display = 'flex';
+            card.style.flexDirection = 'column';
+            card.style.alignItems = 'flex-start';
+            card.style.gap = '0.75rem';
+            card.innerHTML = `
+              <div style="font-weight: 800; color: #0f172a; font-size: 1rem;">
+                ${escapeHtml(d.titulo)}
+              </div>
+              <div class="seguimiento-card-meta">
+                Estudiante: ${escapeHtml(d.estudiante)} · Licenciado: ${escapeHtml(d.docente_nombre)}
+              </div>
+              ${href ? `
+                <div style="margin-top: 0.2rem;">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="seguimiento-open-btn" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #4f46e5; color: #ffffff; padding: 0.56rem 1.15rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; text-decoration: none;">
+                    Abrir Google Docs
+                  </a>
+                </div>
+              ` : ''}
+            `;
+            listEl.appendChild(card);
+          });
+        } catch (err) {
+          console.error('Error cargando seguimiento del licenciado:', err);
+        }
+      };
+
+      document.getElementById('teacher-report-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const student = document.getElementById('t-student')?.value.trim() || '';
+        const grade = document.getElementById('t-grade')?.value.trim() || '';
+        const priority = document.getElementById('t-priority')?.value || 'Moderada';
+        const category = document.getElementById('t-category')?.value || 'Observación';
+        const notes = document.getElementById('t-notes')?.value.trim() || '';
+
+        if (!student || !grade || !notes) {
+          showToast('Completa todos los campos obligatorios.', 'error');
           return;
         }
 
-        const fecha = new Date().toLocaleDateString();
-        const motivoCompleto = `Docente: ${docenteName} | Curso: ${curso} | Nivel: ${nivel} | Motivo: ${motivoCorto} | Observación: ${observacion}`;
+        const now = new Date();
+        const fecha = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+        const motivo = `${category} — ${notes} (Reportado por: ${teacherName} · Curso: ${grade} · Prioridad: ${priority})`;
 
-        if (btn) btn.disabled = true;
         try {
           const res = await fetch(`${API_URL}/alertas/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ estudiante, motivo: motivoCompleto, fecha })
+            body: JSON.stringify({ estudiante: student, motivo, fecha })
           });
           if (!res.ok) {
-            window.showToast('No se pudo enviar el reporte a Django.', 'error');
+            showToast('No se pudo enviar el reporte al servidor.', 'error');
             return;
           }
 
-          const history = readHistory();
-          history.unshift({ estudiante, curso, nivel, motivo: `${motivoCorto} — ${observacion}`, fecha });
-          saveHistory(history);
-          renderHistory();
+          const reports = readLocalReports();
+          reports.unshift({ student, grade, priority, category, notes, date: fecha, teacher: teacherName });
+          saveLocalReports(reports);
+          renderTeacherHistory();
 
-          form.reset();
-          window.showToast('Reporte enviado a Psicología.', 'success');
-          window.switchDocTab('historial');
+          e.target.reset();
+          showToast('¡Reporte enviado a Psicología!', 'success');
+          switchTeacherTab('historial');
         } catch {
-          window.showToast('Error de conexión con el servidor.', 'error');
-        } finally {
-          if (btn) btn.disabled = false;
+          showToast('Error al conectar con Django.', 'error');
         }
       });
 
-      renderHistory();
+      renderTeacherHistory();
+      window.cargarDocumentosSeguimientoLicenciado(true);
+      setInterval(() => window.cargarDocumentosSeguimientoLicenciado(false), 5000);
     </script>
   </body>
 </html>

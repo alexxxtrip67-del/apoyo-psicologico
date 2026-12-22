@@ -1,0 +1,57 @@
+.siap-card-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.15rem 1.3rem;
+  border-radius: 1.15rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #4f46e5;
+  box-shadow: 0 10px 24px rgba(30, 27, 75, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.siap-card-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.13);
+}
+
+.siap-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.siap-card-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.siap-card-meta {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.siap-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.siap-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #eef2ff;
+  color: #4338ca;
+}
